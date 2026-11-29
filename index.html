@@ -1,181 +1,1601 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Sqre — Split expenses with a sentence</title>
-  <meta name="description" content="A calm, single-screen prototype for group expense splitting.">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sqre — Split expenses with a sentence</title>
+<meta name="description" content="A calm, single-screen prototype for group expense splitting.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%23161918'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%234AC29A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   Sqre — Calm Editorial Minimal UI (Inspired by 1st Reference)
+   ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --stage: #EEF3F1;
+  --canvas: #F7FAF9;
+  --surface: #FFFFFF;
+  --soft: #F0F5F3;
+  --line: rgba(22, 25, 24, 0.07);
+  --line-strong: rgba(22, 25, 24, 0.14);
+
+  /* Ink */
+  --ink: #161918;
+  --ink-2: #636E6A;
+  --ink-3: #939F9B;
+
+  /* Restrained Semantic Accents */
+  --mint: #268F6B;
+  --mint-bg: #ECF7F3;
+  --mint-border: rgba(38, 143, 107, 0.3);
+
+  --clay: #C2543E;
+  --clay-bg: #FDF2EF;
+  --clay-border: rgba(194, 84, 62, 0.3);
+
+  --sky: #337CA0;
+  --sky-bg: #EFF7FB;
+  --sky-border: rgba(51, 124, 160, 0.3);
+
+  /* Typography */
+  --serif: "Newsreader", Georgia, serif;
+  --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Elevation */
+  --shadow-xs: 0 1px 2px rgba(22, 25, 24, 0.03);
+  --shadow-card: 0 6px 20px -8px rgba(22, 25, 24, 0.07), 0 1px 2px rgba(22, 25, 24, 0.03);
+  --shadow-float: 0 16px 36px -12px rgba(22, 25, 24, 0.14), 0 4px 10px -2px rgba(22, 25, 24, 0.04);
+  --shadow-phone: 0 0 0 10px #161918, 0 0 0 11.5px rgba(255, 255, 255, 0.65), 0 40px 80px -28px rgba(22, 25, 24, 0.24);
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --fit: 1;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  font-family: var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--stage);
+  background-image: linear-gradient(155deg, #E8F4F0 0%, #F3F6F5 55%, #EBF2F6 100%);
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.18s var(--ease), background 0.18s, border-color 0.18s, color 0.18s, box-shadow 0.2s var(--ease);
+}
+button:active:not(:disabled) { transform: scale(0.97); }
+button:disabled { cursor: not-allowed; }
+input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+svg.i {
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Desktop Stage & Side Panel ---------- */
+.stage { display: flex; align-items: center; gap: 64px; zoom: var(--fit); }
+.panel { width: 288px; display: grid; gap: 26px; }
+.logo { display: flex; align-items: center; gap: 11px; font-family: var(--serif); font-size: 30px; font-weight: 600; letter-spacing: -0.02em; }
+.logo-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--ink);
+  display: grid;
+  place-items: center;
+}
+.logo-mark i { width: 10px; height: 10px; border-radius: 50%; background: #52C69E; display: block; }
+.panel p.tag { margin-top: 6px; font-size: 14px; line-height: 1.55; color: var(--ink-2); }
+.eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 10px; }
+.flows { display: grid; gap: 8px; }
+.flow {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(8px);
+  text-align: left;
+}
+.flow:hover { background: var(--surface); border-color: var(--line-strong); box-shadow: var(--shadow-card); transform: translateY(-1px); }
+.flow .n {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--soft);
+  color: var(--ink);
+}
+.flow b { display: block; font-size: 13.5px; font-weight: 600; }
+.flow small { display: block; margin-top: 2px; font-size: 12px; line-height: 1.4; color: var(--ink-2); }
+.flow code { font: 500 11.5px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink); }
+.tips { display: grid; gap: 7px; font-size: 13px; color: var(--ink-2); line-height: 1.45; }
+.tips li { list-style: none; padding-left: 14px; position: relative; }
+.tips li::before { content: ""; position: absolute; left: 0; top: 7px; width: 4px; height: 4px; border-radius: 50%; background: var(--mint); }
+.reset {
+  justify-self: start;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  padding: 8px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+}
+.reset:hover { background: var(--surface); border-color: var(--ink); }
+
+/* ---------- Phone Viewport (Serene Mint-Sky Atmospheric Wash) ---------- */
+.phone {
+  position: relative;
+  flex: none;
+  width: 390px;
+  height: 844px;
+  overflow: hidden;
+  border-radius: 46px;
+  background-color: var(--canvas);
+  background-image:
+    radial-gradient(320px 240px at 85% 4%, rgba(138, 212, 245, 0.24) 0%, transparent 72%),
+    radial-gradient(300px 260px at 14% 6%, rgba(82, 198, 158, 0.22) 0%, transparent 72%);
+  isolation: isolate;
+  box-shadow: var(--shadow-phone);
+}
+.status {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 6;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 30px 0;
+  font-size: 14px;
+  font-weight: 600;
+  pointer-events: none;
+}
+.status .ic { display: flex; gap: 6px; align-items: center; }
+.screen {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 52px 18px 280px;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+.screen::-webkit-scrollbar { display: none; }
+.intro > * { animation: rise 0.48s var(--ease) both; }
+.intro > *:nth-child(1) { animation-delay: 0ms; }
+.intro > *:nth-child(2) { animation-delay: 50ms; }
+.intro > *:nth-child(3) { animation-delay: 100ms; }
+.intro > *:nth-child(4) { animation-delay: 150ms; }
+.intro > *:nth-child(5) { animation-delay: 195ms; }
+.intro > *:nth-child(6) { animation-delay: 240ms; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+
+/* ---------- Header & Ledger Switcher ---------- */
+.head {
+  position: relative;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 2px 18px;
+}
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px 8px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-xs);
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.pill-btn:hover { background: var(--surface); border-color: var(--line-strong); }
+.pill-btn .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #47B891;
+}
+.pill-btn .chev { color: var(--ink-2); transition: transform 0.24s var(--ease); }
+.head.menu-open .chev { transform: rotate(180deg); }
+.stack { display: flex; }
+.stack .av { margin-left: -7px; box-shadow: 0 0 0 2px #ECF6F3; }
+.stack .av:first-child { margin-left: 0; }
+
+.menu {
+  position: absolute;
+  z-index: 8;
+  top: 52px;
+  left: 2px;
+  width: 242px;
+  padding: 6px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-float);
+  transform-origin: 20px -6px;
+  opacity: 0;
+  transform: scale(0.95) translateY(-4px);
+  pointer-events: none;
+  transition: opacity 0.18s var(--ease), transform 0.24s var(--ease);
+}
+.head.menu-open .menu { opacity: 1; transform: none; pointer-events: auto; }
+.m-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 500;
+}
+.m-item:hover { background: var(--soft); }
+.m-item.on { font-weight: 600; }
+.m-item .m-sub { margin-left: auto; font-size: 12px; color: var(--ink-3); }
+.m-item .i { color: var(--mint); }
+.m-item.new { color: var(--mint); font-weight: 600; }
+.m-new { display: flex; gap: 8px; padding: 4px; }
+.m-new input { flex: 1; min-width: 0; padding: 8px 10px; border: 1.5px solid var(--ink); border-radius: 10px; outline: 0; font-size: 14px; font-weight: 500; }
+.m-new button { width: 36px; border-radius: 10px; background: var(--ink); color: #fff; display: grid; place-items: center; }
+
+/* ---------- Calm Editorial Summary Card ---------- */
+.summary-card {
+  border-radius: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+  padding: 22px 20px 18px;
+  display: grid;
+  gap: 16px;
+}
+.sum-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.sum-label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.sum-total {
+  font-family: var(--serif);
+  font-size: 40px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  margin-top: 4px;
+  color: var(--ink);
+}
+.sum-meta {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--soft);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.sum-divider {
+  height: 1px;
+  background: var(--line);
+}
+.sum-net {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.sum-net-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.net-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink-3);
+}
+.sum-net[data-state="owed"] .net-dot { background: var(--mint); }
+.sum-net[data-state="owe"] .net-dot { background: var(--clay); }
+.sum-net-label {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.sum-net-val {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink-2);
+}
+.sum-net[data-state="owed"] .sum-net-val { color: var(--mint); }
+.sum-net[data-state="owe"] .sum-net-val { color: var(--clay); }
+
+/* ---------- Friends Strip ---------- */
+.friends {
+  display: flex;
+  gap: 8px;
+  margin: 16px -18px 0;
+  padding: 4px 18px 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.friends::-webkit-scrollbar { display: none; }
+.fchip {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 14px 6px 6px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-xs);
+}
+.fchip:hover { border-color: var(--line-strong); transform: translateY(-1px); }
+.fchip.sel { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.fchip.pop { animation: pop 0.4s var(--spring); }
+.fchip.flash { animation: flash 0.8s var(--ease); }
+@keyframes pop { from { transform: scale(0.78); opacity: 0; } }
+@keyframes flash { 30% { box-shadow: 0 0 0 4px var(--mint-bg); } }
+.fi { display: grid; text-align: left; gap: 1px; }
+.fi b { font-size: 13px; font-weight: 600; line-height: 1.2; }
+.stand { font-size: 11.5px; font-weight: 600; line-height: 1.2; }
+.stand.pos { color: var(--mint); }
+.stand.neg { color: var(--clay); }
+.stand.zero { color: var(--ink-3); font-weight: 500; }
+
+.fchip.add {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  width: 116px;
+  height: 46px;
+  border: 1px dashed var(--line-strong);
+  background: rgba(255, 255, 255, 0.5);
+  box-shadow: none;
+  transition: width 0.3s var(--ease), border-color 0.18s, background 0.18s;
+}
+.fchip.add:hover { border-color: var(--ink); background: var(--surface); }
+.add-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 116px;
+  height: 100%;
+  padding: 0 13px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+  transition: opacity 0.18s;
+}
+.add-btn .plus {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1;
+}
+.add-form {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 6px 0 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s;
+}
+.add-form input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 13.5px; font-weight: 500; }
+.add-form .ok { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: #fff; }
+.fchip.add.editing { width: 184px; border-style: solid; border-color: var(--ink); background: var(--surface); }
+.fchip.add.editing .add-btn { opacity: 0; pointer-events: none; }
+.fchip.add.editing .add-form { opacity: 1; pointer-events: auto; }
+.fchip.add.shake { animation: shake 0.35s; }
+@keyframes shake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+
+.fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: grid-template-rows 0.25s var(--ease), opacity 0.2s var(--ease), transform 0.25s var(--ease);
+}
+.fold.open { grid-template-rows: 1fr; opacity: 1; transform: none; }
+.fold > .fold-in { min-height: 0; overflow: hidden; padding: 0 2px; }
+.settle .fold-in > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 10px 10px 10px 16px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-xs);
+}
+.settle .s-txt { font-size: 13px; font-weight: 500; flex: 1; color: var(--ink); }
+.settle .s-txt b { font-weight: 700; }
+.settle .s-btn {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* ---------- Expense Feed (Pure White Calm Cards) ---------- */
+.feed-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 20px 2px 12px;
+}
+.feed-head h2 {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+.count {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+.clear {
+  margin-left: auto;
+  display: none;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px 5px 12px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+.clear.show { display: inline-flex; }
+
+.slot {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 0.28s var(--ease), opacity 0.22s var(--ease), transform 0.28s var(--ease);
+}
+.slot > .in { min-height: 0; overflow: hidden; padding-bottom: 9px; }
+.slot.leaving { grid-template-rows: 0fr; opacity: 0; transform: translateX(-18px); }
+.slot.stagger { animation: rise 0.4s var(--ease) both; animation-delay: calc(var(--d, 0) * 1ms); }
+.slot.fresh { animation: drop 0.48s var(--spring) both; }
+.slot.fresh .card { animation: cardSettle 1.4s var(--ease); }
+@keyframes drop { from { opacity: 0; transform: translateY(-16px) scale(0.97); } }
+@keyframes cardSettle {
+  0% { border-color: var(--mint-border); box-shadow: 0 0 0 3px var(--mint-bg); }
+  100% { border-color: var(--line); box-shadow: var(--shadow-xs); }
+}
+
+.card {
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-xs);
+  transition: border-color 0.2s, box-shadow 0.22s var(--ease);
+}
+.card:hover, .card.open { border-color: var(--line-strong); box-shadow: var(--shadow-card); }
+.c-head {
+  display: grid;
+  grid-template-columns: 40px 1fr auto 16px;
+  grid-template-areas: "ico main amt chev";
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  padding: 14px;
+  text-align: left;
+}
+.card .ico {
+  grid-area: ico;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: var(--soft);
+  color: var(--ink);
+  font-size: 18px;
+}
+.c-main { grid-area: main; min-width: 0; }
+.c-main b { display: block; font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.c-main small { display: block; margin-top: 2px; font-size: 12px; font-weight: 500; color: var(--ink-2); }
+.c-amt { grid-area: amt; font-size: 15px; font-weight: 700; letter-spacing: -0.015em; }
+.c-chev { grid-area: chev; color: var(--ink-3); transition: transform 0.24s var(--ease), color 0.2s; }
+.card.open .c-chev { transform: rotate(180deg); color: var(--ink); }
+
+.c-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.26s var(--ease); }
+.card.open .c-body { grid-template-rows: 1fr; }
+.c-inner { min-height: 0; overflow: hidden; }
+.c-rows {
+  margin: 0 14px;
+  padding: 8px 0 4px;
+  border-top: 1px solid var(--line);
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.22s var(--ease), transform 0.22s var(--ease);
+  transition-delay: calc(var(--k, 0) * 30ms + 30ms);
+}
+.card.open .row { opacity: 1; transform: none; }
+.row .r-amt { margin-left: auto; font-weight: 600; }
+.row .paid {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--mint-border);
+  background: var(--mint-bg);
+  color: var(--mint);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+.c-actions { display: flex; justify-content: flex-end; padding: 6px 14px 14px; }
+.del {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--clay-border);
+  background: var(--clay-bg);
+  color: var(--clay);
+  font-size: 12px;
+  font-weight: 600;
+}
+.del:hover { background: #FAE5DF; }
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 34px 20px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed var(--line-strong);
+  border-radius: 20px;
+}
+.empty b { font-size: 14.5px; font-weight: 600; }
+.empty span { font-size: 12.5px; color: var(--ink-2); }
+
+/* ---------- Sticky Adaptive Entry Bar (Zero AI Sparkle Slop) ---------- */
+.dock {
+  position: absolute;
+  z-index: 4;
+  left: 0; right: 0; bottom: 0;
+  padding: 26px 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: linear-gradient(to top, var(--canvas) 78%, rgba(247, 250, 249, 0));
+}
+.toast-in {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow: hidden;
+  padding: 12px 14px 14px 16px;
+  border-radius: 16px;
+  background: var(--ink);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: var(--shadow-float);
+}
+.toast-in span { flex: 1; min-width: 0; }
+.toast-in button { padding: 5px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); font-size: 12.5px; font-weight: 600; }
+.toast-in button:hover { background: rgba(255, 255, 255, 0.25); }
+.drain { position: absolute; left: 0; bottom: 0; width: 100%; height: 2.5px; background: #52C69E; transform-origin: left; }
+
+.split-in {
+  padding: 14px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-float);
+}
+.s-q { font-size: 13.5px; font-weight: 600; }
+.s-row { display: grid; gap: 10px; }
+.pills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.pill-b {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.pill-b:hover { border-color: var(--ink); background: var(--surface); }
+.pill-b em { font-style: normal; font-weight: 500; color: var(--ink-2); }
+.pill-b.dark { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
+
+.av-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.avb {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: 60px;
+  padding: 8px 0 6px;
+  border-radius: 14px;
+  border: 1.5px solid transparent;
+  font-size: 11.5px;
+  font-weight: 600;
+  transition: opacity 0.2s, border-color 0.2s, background 0.2s;
+}
+.avb:hover { background: var(--soft); }
+.avb.sel { border-color: var(--ink); background: var(--soft); }
+.avb.off { opacity: 0.34; }
+.avb.bounce { animation: bounce 0.36s var(--spring); }
+@keyframes bounce { 0% { transform: scale(1); } 40% { transform: scale(0.88); } 100% { transform: scale(1); } }
+.s-foot { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.s-sum { flex: 1; font-size: 13px; font-weight: 500; color: var(--ink-2); }
+.s-sum b { color: var(--ink); font-weight: 700; }
+
+/* Live Tokens (1.5px Colored Borders, Clean Minimal Tint) */
+.tokens-in { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px; }
+.tk {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: var(--shadow-xs);
+  opacity: 0;
+  transform: translateY(8px) scale(0.92);
+  position: absolute;
+  visibility: hidden;
+  transition: opacity 0.22s var(--ease), transform 0.24s var(--ease);
+}
+.tk.on { position: static; visibility: visible; opacity: 1; transform: none; }
+.tk small { font-size: 11px; font-weight: 500; opacity: 0.7; }
+.tk.bump { animation: bounce 0.34s var(--spring); }
+.tk-amt { border-color: var(--ink); background: var(--surface); color: var(--ink); }
+.tk-title { border-color: var(--sky-border); background: var(--sky-bg); color: var(--sky); }
+.tk-payer { border-color: var(--mint-border); background: var(--mint-bg); color: var(--mint); }
+.tk-split { border-color: var(--clay-border); background: var(--clay-bg); color: var(--clay); }
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 6px 6px 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-float);
+  transition: border-color 0.2s, box-shadow 0.24s var(--ease);
+}
+.bar:focus-within { border-color: var(--ink); }
+.lead-ic {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  color: var(--ink-2);
+  transition: transform 0.3s var(--ease), color 0.2s;
+}
+.bar:focus-within .lead-ic { color: var(--ink); }
+.bar.thinking .lead-ic { animation: spin 0.9s linear infinite; color: var(--mint); }
+@keyframes spin { to { transform: rotate(360deg); } }
+.bar input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 14px; font-weight: 500; padding: 10px 4px; }
+.bar input::placeholder { color: var(--ink-3); }
+.round { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; font-size: 18px; }
+.round.soft { background: var(--soft); color: var(--ink); }
+.round.soft:hover { background: #E3ECE8; }
+.round.go {
+  width: 0;
+  opacity: 0;
+  margin-left: -6px;
+  background: var(--ink);
+  color: #FFFFFF;
+  overflow: hidden;
+  transform: scale(0.6);
+  transition: width 0.24s var(--ease), opacity 0.18s, margin 0.24s var(--ease), transform 0.28s var(--spring);
+}
+.bar.ready .round.go { width: 40px; opacity: 1; margin-left: 0; transform: none; }
+
+/* ---------- Manual Form Sheet ---------- */
+.sheet-wrap { position: absolute; inset: 0; z-index: 10; pointer-events: none; }
+.sheet-wrap.open { pointer-events: auto; }
+.backdrop { position: absolute; inset: 0; background: rgba(22, 25, 24, 0.36); backdrop-filter: blur(3px); opacity: 0; transition: opacity 0.24s var(--ease); }
+.sheet-wrap.open .backdrop { opacity: 1; }
+.sheet {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  max-height: 90%;
+  overflow-y: auto;
+  padding: 10px 20px 24px;
+  border-radius: 28px 28px 0 0;
+  background: var(--canvas);
+  transform: translateY(104%);
+  transition: transform 0.32s var(--ease);
+  scrollbar-width: none;
+}
+.sheet::-webkit-scrollbar { display: none; }
+.sheet-wrap.open .sheet { transform: none; }
+.grab { width: 38px; height: 4px; border-radius: 2px; background: var(--line-strong); margin: 0 auto 14px; }
+.sheet h2 { font-family: var(--serif); font-size: 24px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 16px; }
+.f { display: grid; gap: 8px; margin-bottom: 16px; }
+.f > span.l { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.f input.t { padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--surface); outline: 0; font-size: 15px; font-weight: 500; }
+.f input.t:focus, .amt-in:focus-within { border-color: var(--ink); }
+.amt-in { display: flex; align-items: center; gap: 6px; padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--surface); }
+.amt-in b { font-size: 22px; font-weight: 600; color: var(--ink-3); }
+.amt-in input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+.seg { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 999px; background: var(--soft); }
+.seg button { position: relative; z-index: 1; padding: 8px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.seg button.on { color: var(--ink); }
+.seg i { position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 999px; background: var(--surface); box-shadow: 0 2px 6px rgba(22, 25, 24, 0.08); transition: transform 0.26s var(--ease); }
+.seg[data-m="custom"] i { transform: translateX(100%); }
+.chk { display: grid; gap: 8px; }
+.chk-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  width: 100%;
+}
+.chk-row .box {
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  border: 1.5px solid var(--line-strong);
+  color: transparent;
+}
+.chk-row.on { border-color: var(--ink); }
+.chk-row.on .box { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
+.chk-row .ci { margin-left: auto; display: flex; align-items: center; gap: 4px; padding: 6px 10px; border-radius: 10px; background: var(--soft); border: 1px solid var(--line); }
+.chk-row .ci input { width: 70px; border: 0; outline: 0; background: transparent; text-align: right; font-weight: 700; font-size: 14px; }
+.sh-sum { min-height: 20px; margin-bottom: 12px; font-size: 13px; font-weight: 500; color: var(--ink-2); }
+.sh-sum.err { color: var(--clay); }
+.sh-sum b { color: var(--ink); font-weight: 700; }
+.cta {
+  width: 100%;
+  padding: 15px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 600;
+}
+.cta.shake { animation: shake 0.35s; }
+
+/* ---------- Rolling Numbers ---------- */
+.roll { display: inline-flex; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.roll .d { display: inline-block; height: 1.15em; overflow: hidden; }
+.roll .st { display: flex; flex-direction: column; transition: transform 0.65s var(--ease); transition-delay: calc(var(--n, 0) * 26ms); }
+.roll .st span { display: block; height: 1.15em; }
+.roll .c { display: inline-block; height: 1.15em; white-space: pre; }
+
+/* ---------- Responsive & Reduced Motion ---------- */
+@media (max-width: 880px) { .panel { display: none; } }
+@media (max-width: 520px) {
+  body { padding: 0; place-items: stretch; background: var(--canvas); }
+  .stage { zoom: 1; display: block; }
+  .phone { width: 100vw; height: 100dvh; border-radius: 0; box-shadow: none; }
+  .status { display: none; }
+  .screen { padding-top: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0ms !important; }
+}
+</style>
 </head>
 <body>
-  <div class="stage" id="stage">
-    <!-- Desktop Demo Side Panel -->
-    <aside class="panel">
-      <div>
-        <div class="logo"><span class="logo-mark"><i></i></span>Sqre</div>
-        <p class="tag">Split group expenses with a single sentence. Calm, minimal, single-screen prototype.</p>
+<div class="stage" id="stage">
+  <!-- Desktop Demo Side Panel -->
+  <aside class="panel">
+    <div>
+      <div class="logo"><span class="logo-mark"><i></i></span>Sqre</div>
+      <p class="tag">Split group expenses with a single sentence. Calm, minimal, single-screen prototype.</p>
+    </div>
+    <div>
+      <div class="eyebrow">Try a flow</div>
+      <div class="flows">
+        <button class="flow" data-flow="3000 dinner paid by me">
+          <span class="n">1</span>
+          <span><b>Missing split</b><small><code>3000 dinner paid by me</code><br>Prompts who’s in inline.</small></span>
+        </button>
+        <button class="flow" data-flow="1200+400 drinks paid by Priya">
+          <span class="n">2</span>
+          <span><b>Inline math + payer</b><small><code>1200+400 drinks paid by Priya</code><br>Tap the green pill to swap payer.</small></span>
+        </button>
+        <button class="flow" data-flow="2400 cab except Aarav">
+          <span class="n">3</span>
+          <span><b>Smart exclusions</b><small><code>2400 cab except Aarav</code><br>Parsed cleanly without asking.</small></span>
+        </button>
       </div>
-      <div>
-        <div class="eyebrow">Try a flow</div>
-        <div class="flows">
-          <button class="flow" data-flow="3000 dinner paid by me">
-            <span class="n">1</span>
-            <span><b>Missing split</b><small><code>3000 dinner paid by me</code><br>Prompts who’s in inline.</small></span>
-          </button>
-          <button class="flow" data-flow="1200+400 drinks paid by Priya">
-            <span class="n">2</span>
-            <span><b>Inline math + payer</b><small><code>1200+400 drinks paid by Priya</code><br>Tap the green pill to swap payer.</small></span>
-          </button>
-          <button class="flow" data-flow="2400 cab except Aarav">
-            <span class="n">3</span>
-            <span><b>Smart exclusions</b><small><code>2400 cab except Aarav</code><br>Parsed cleanly without asking.</small></span>
-          </button>
+    </div>
+    <ul class="tips">
+      <li>Tap a friend to filter and settle up</li>
+      <li>Tap an expense card to inspect shares</li>
+      <li>Delete and settle include a 5s undo</li>
+      <li>Tap the form icon for manual entry</li>
+    </ul>
+    <button class="reset" id="reset">Reset demo</button>
+  </aside>
+
+  <!-- Mobile App Viewport -->
+  <main class="phone" id="phone">
+    <div class="status">
+      <span>9:41</span>
+      <span class="ic">
+        <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor"/><rect x="23" y="4" width="1.5" height="4" rx=".75" fill="currentColor" opacity=".4"/></svg>
+      </span>
+    </div>
+
+    <div class="screen intro" id="screen">
+      <!-- Header & Ledger Switcher -->
+      <header class="head" id="head">
+        <button class="pill-btn" id="ledgerBtn" aria-haspopup="true">
+          <span class="dot"></span>
+          <span id="ledgerName">Goa Trip</span>
+          <svg class="i chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="stack" id="headAv"></div>
+        <div class="menu" id="menu"><div id="menuList"></div></div>
+      </header>
+
+      <!-- Editorial Summary Card -->
+      <section class="summary-card">
+        <div class="sum-top">
+          <div>
+            <div class="sum-label">Total spend</div>
+            <div class="sum-total roll" id="total"></div>
+          </div>
+          <span class="sum-meta" id="spendMeta">5 expenses</span>
+        </div>
+        <div class="sum-divider"></div>
+        <div class="sum-net" id="netRow" data-state="even">
+          <div class="sum-net-left">
+            <span class="net-dot"></span>
+            <span class="sum-net-label" id="netLabel">You are owed</span>
+          </div>
+          <div class="sum-net-val roll" id="netAmt"></div>
+        </div>
+      </section>
+
+      <!-- Friends Strip -->
+      <div class="friends" id="friends">
+        <div class="fchip add" id="addChip">
+          <button class="add-btn" id="addOpen" type="button"><span class="plus">+</span>Add friend</button>
+          <form class="add-form" id="addForm" autocomplete="off">
+            <input id="addInput" maxlength="14" placeholder="Name" aria-label="Friend name">
+            <button class="ok" type="submit" aria-label="Add friend">
+              <svg class="i" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+            </button>
+          </form>
         </div>
       </div>
-      <ul class="tips">
-        <li>Tap a friend to filter and settle up</li>
-        <li>Tap an expense card to inspect shares</li>
-        <li>Delete and settle include a 5s undo</li>
-        <li>Tap the form icon for manual entry</li>
-      </ul>
-      <button class="reset" id="reset">Reset demo</button>
-    </aside>
 
-    <!-- Mobile App Viewport -->
-    <main class="phone" id="phone">
-      <div class="status">
-        <span>9:41</span>
-        <span class="ic">
-          <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
-          <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor"/><rect x="23" y="4" width="1.5" height="4" rx=".75" fill="currentColor" opacity=".4"/></svg>
+      <!-- Inline Settle Bar -->
+      <div class="settle fold" id="settle">
+        <div class="fold-in">
+          <div>
+            <span class="s-txt" id="settleTxt"></span>
+            <button class="s-btn" id="settleBtn">Settle up</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Expense Feed -->
+      <div class="feed-head" id="feedHead">
+        <h2>Expenses</h2>
+        <span class="count" id="feedCount">0</span>
+        <button class="clear" id="feedClear">
+          <span id="feedClearTxt"></span>
+          <svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div id="feed"></div>
+    </div>
+
+    <!-- Sticky Adaptive Entry Bar -->
+    <div class="dock" id="dock">
+      <div class="fold" id="toast">
+        <div class="fold-in">
+          <div class="toast-in">
+            <span id="toastMsg"></span>
+            <button id="toastUndo">Undo</button>
+            <i class="drain"></i>
+          </div>
+        </div>
+      </div>
+      <div class="fold" id="split">
+        <div class="fold-in">
+          <div class="split-in" id="splitIn"></div>
+        </div>
+      </div>
+      <div class="fold" id="tokens">
+        <div class="fold-in">
+          <div class="tokens-in">
+            <button class="tk tk-amt" data-k="amt"></button>
+            <button class="tk tk-title" data-k="title"></button>
+            <button class="tk tk-payer" data-k="payer"></button>
+            <button class="tk tk-split" data-k="split"></button>
+          </div>
+        </div>
+      </div>
+      <form class="bar" id="bar" autocomplete="off">
+        <span class="lead-ic" aria-hidden="true">
+          <svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
         </span>
-      </div>
+        <input id="q" placeholder="Add expense… e.g. 3000 dinner paid by me" aria-label="Describe an expense" enterkeyhint="send">
+        <button class="round soft" id="formBtn" type="button" aria-label="Open manual form">
+          <svg class="i" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="3"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>
+        </button>
+        <button class="round go" id="sendBtn" type="submit" aria-label="Add expense">
+          <svg class="i" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+        </button>
+      </form>
+    </div>
 
-      <div class="screen intro" id="screen">
-        <!-- Header & Ledger Switcher -->
-        <header class="head" id="head">
-          <button class="pill-btn" id="ledgerBtn" aria-haspopup="true">
-            <span class="dot"></span>
-            <span id="ledgerName">Goa Trip</span>
-            <svg class="i chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <div class="stack" id="headAv"></div>
-          <div class="menu" id="menu"><div id="menuList"></div></div>
-        </header>
+    <!-- Manual Form Sheet -->
+    <div class="sheet-wrap" id="sheetWrap" aria-hidden="true">
+      <div class="backdrop" id="backdrop"></div>
+      <section class="sheet" role="dialog" aria-label="New expense">
+        <div class="grab"></div>
+        <h2>New expense</h2>
+        <div id="sheetBody"></div>
+      </section>
+    </div>
+  </main>
+</div>
 
-        <!-- Editorial Summary Card -->
-        <section class="summary-card">
-          <div class="sum-top">
-            <div>
-              <div class="sum-label">Total spend</div>
-              <div class="sum-total roll" id="total"></div>
-            </div>
-            <span class="sum-meta" id="spendMeta">5 expenses</span>
-          </div>
-          <div class="sum-divider"></div>
-          <div class="sum-net" id="netRow" data-state="even">
-            <div class="sum-net-left">
-              <span class="net-dot"></span>
-              <span class="sum-net-label" id="netLabel">You are owed</span>
-            </div>
-            <div class="sum-net-val roll" id="netAmt"></div>
-          </div>
-        </section>
+<script>
+(() => {
+'use strict';
 
-        <!-- Friends Strip -->
-        <div class="friends" id="friends">
-          <div class="fchip add" id="addChip">
-            <button class="add-btn" id="addOpen" type="button"><span class="plus">+</span>Add friend</button>
-            <form class="add-form" id="addForm" autocomplete="off">
-              <input id="addInput" maxlength="14" placeholder="Name" aria-label="Friend name">
-              <button class="ok" type="submit" aria-label="Add friend">
-                <svg class="i" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
-              </button>
-            </form>
-          </div>
-        </div>
+/* ---------- Helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const h = (tag, cls = '', html = '') => { const e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; };
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const r2 = (x) => Math.round(x * 100) / 100;
+const inr = (n) => '₹' + Math.round(Math.abs(n)).toLocaleString('en-IN');
+const inr2 = (n) => {
+  const a = Math.abs(n);
+  return '₹' + (Math.abs(a - Math.round(a)) < 0.005 ? Math.round(a).toLocaleString('en-IN') : a.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+};
+const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
+let seq = 0; const uid = (p) => p + (++seq);
+const replay = (el, cls, ms = 480) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); setTimeout(() => el.classList.remove(cls), ms); };
 
-        <!-- Inline Settle Bar -->
-        <div class="settle fold" id="settle">
-          <div class="fold-in">
-            <div>
-              <span class="s-txt" id="settleTxt"></span>
-              <button class="s-btn" id="settleBtn">Settle up</button>
-            </div>
-          </div>
-        </div>
+const ICONS = {
+  home: '<path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4v-5H9v5H5a1 1 0 0 1-1-1z"/>',
+  food: '<path d="M7 4v5a2 2 0 0 0 4 0V4M9 11v9M17 4c-2 1.2-3 3.2-3 6 0 1.6 1 2.5 3 2.5V20"/>',
+  glass: '<path d="M5 4h14l-7 8zM12 12v8M8.5 20h7"/>',
+  car: '<path d="M5 15v-3l2-5h10l2 5v3M4 15h16v3H4z"/><circle cx="8.5" cy="15" r="1"/><circle cx="15.5" cy="15" r="1"/>',
+  bolt: '<path d="M13 3 5 13h6l-1 8 8-10h-6z"/>',
+  tag: '<path d="M4 12V5h7l9 9-7 7z"/><circle cx="8" cy="9" r="1"/>'
+};
 
-        <!-- Expense Feed -->
-        <div class="feed-head" id="feedHead">
-          <h2>Expenses</h2>
-          <span class="count" id="feedCount">0</span>
-          <button class="clear" id="feedClear">
-            <span id="feedClearTxt"></span>
-            <svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
-          </button>
-        </div>
-        <div id="feed"></div>
-      </div>
+function iconFor(title) {
+  const t = title.toLowerCase();
+  if (/villa|hotel|room|stay|airbnb|rent|house/.test(t)) return 'home';
+  if (/dinner|lunch|breakfast|food|cafe|pizza|brunch|snack|grocer|seafood|chai|coffee/.test(t)) return 'food';
+  if (/drink|beer|bar\b|wine|cocktail|pub/.test(t)) return 'glass';
+  if (/cab|taxi|uber|ola|scooter|bike|fuel|petrol|flight|train|bus|auto|ride/.test(t)) return 'car';
+  if (/bill|electric|wifi|wi-fi|internet|recharge|power/.test(t)) return 'bolt';
+  return 'tag';
+}
+const svg = (name) => `<svg class="i" viewBox="0 0 24 24">${ICONS[name]}</svg>`;
 
-      <!-- Sticky Adaptive Entry Bar -->
-      <div class="dock" id="dock">
-        <div class="fold" id="toast">
-          <div class="fold-in">
-            <div class="toast-in">
-              <span id="toastMsg"></span>
-              <button id="toastUndo">Undo</button>
-              <i class="drain"></i>
-            </div>
-          </div>
-        </div>
-        <div class="fold" id="split">
-          <div class="fold-in">
-            <div class="split-in" id="splitIn"></div>
-          </div>
-        </div>
-        <div class="fold" id="tokens">
-          <div class="fold-in">
-            <div class="tokens-in">
-              <button class="tk tk-amt" data-k="amt"></button>
-              <button class="tk tk-title" data-k="title"></button>
-              <button class="tk tk-payer" data-k="payer"></button>
-              <button class="tk tk-split" data-k="split"></button>
-            </div>
-          </div>
-        </div>
-        <form class="bar" id="bar" autocomplete="off">
-          <span class="lead-ic" aria-hidden="true">
-            <svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-          </span>
-          <input id="q" placeholder="Add expense… e.g. 3000 dinner paid by me" aria-label="Describe an expense" enterkeyhint="send">
-          <button class="round soft" id="formBtn" type="button" aria-label="Open manual form">
-            <svg class="i" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="3"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>
-          </button>
-          <button class="round go" id="sendBtn" type="submit" aria-label="Add expense">
-            <svg class="i" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
-          </button>
-        </form>
-      </div>
+/* ---------- Data & Math ---------- */
+function equalShares(total, ids) {
+  const paise = Math.round(total * 100), n = ids.length, base = Math.floor(paise / n), rem = paise - base * n, out = {};
+  ids.forEach((id, i) => { out[id] = (base + (i < rem ? 1 : 0)) / 100; });
+  return out;
+}
+function makeLedger(name, names, rows) {
+  const now = Date.now(), day = 864e5;
+  const members = names.map((n, i) => ({ id: uid('m'), name: n, you: i === 0 }));
+  const by = (n) => members.find((m) => m.name === n).id;
+  const expenses = rows.map(([title, amount, payer, who, ago], i) => {
+    const ids = who === 'all' ? members.map((m) => m.id) : who.map(by);
+    return { id: uid('e'), title, amount, payer: by(payer), shares: equalShares(amount, ids), ts: now - ago * day - i * 36e5 };
+  });
+  return { id: uid('l'), name, members, expenses, settlements: [] };
+}
+function seed() {
+  return [
+    makeLedger('Goa Trip', ['You', 'Deep', 'Priya', 'Aarav'], [
+      ['Drinks', 1400, 'You', ['You', 'Deep', 'Aarav'], 0],
+      ['Airport cab', 900, 'Aarav', ['You', 'Deep', 'Aarav'], 1],
+      ['Seafood dinner', 3200, 'You', 'all', 2],
+      ['Scooter rental', 1600, 'Deep', 'all', 2],
+      ['Beach villa', 12000, 'Priya', 'all', 3]
+    ]),
+    makeLedger('Weekend House', ['You', 'Deep', 'Neha'], [
+      ['Wi-Fi bill', 1180, 'Deep', 'all', 0],
+      ['Groceries', 2480, 'Neha', 'all', 1],
+      ['Electricity', 3600, 'You', 'all', 2]
+    ])
+  ];
+}
+function netsOf(l) {
+  const n = {}; l.members.forEach((m) => { n[m.id] = 0; });
+  l.expenses.forEach((e) => { n[e.payer] += e.amount; for (const k in e.shares) n[k] -= e.shares[k]; });
+  l.settlements.forEach((s) => { n[s.from] += s.amount; n[s.to] -= s.amount; });
+  for (const k in n) n[k] = r2(n[k]);
+  return n;
+}
+function transfersOf(n) {
+  const cr = [], de = [];
+  for (const id in n) { if (n[id] > 0.005) cr.push([id, n[id]]); else if (n[id] < -0.005) de.push([id, -n[id]]); }
+  cr.sort((a, b) => b[1] - a[1]); de.sort((a, b) => b[1] - a[1]);
+  const out = []; let i = 0, j = 0;
+  while (i < cr.length && j < de.length) {
+    const amt = r2(Math.min(cr[i][1], de[j][1]));
+    if (amt > 0) out.push({ from: de[j][0], to: cr[i][0], amount: amt });
+    cr[i][1] = r2(cr[i][1] - amt); de[j][1] = r2(de[j][1] - amt);
+    if (cr[i][1] < 0.005) i++; if (de[j][1] < 0.005) j++;
+  }
+  return out;
+}
 
-      <!-- Manual Form Sheet -->
-      <div class="sheet-wrap" id="sheetWrap" aria-hidden="true">
-        <div class="backdrop" id="backdrop"></div>
-        <section class="sheet" role="dialog" aria-label="New expense">
-          <div class="grab"></div>
-          <h2>New expense</h2>
-          <div id="sheetBody"></div>
-        </section>
-      </div>
-    </main>
-  </div>
+/* ---------- State ---------- */
+const S = { ledgers: seed(), activeId: null, filter: null, expanded: new Set(), fresh: new Set() };
+S.activeId = S.ledgers[0].id;
+let D = freshDraft();
+function freshDraft() { return { p: null, payerId: null, payerSrc: null, splitIds: null, splitSrc: null, picking: null }; }
+const L = () => S.ledgers.find((l) => l.id === S.activeId);
+const you = () => L().members.find((m) => m.you);
+const mem = (id) => L().members.find((m) => m.id === id);
+const nameOf = (id) => (mem(id) ? mem(id).name : '?');
 
-  <script defer src="js/data.js"></script>
-  <script defer src="js/parser.js"></script>
-  <script defer src="js/app.js"></script>
+function avatar(m, size = 32) {
+  const bg = m.you ? '#161918' : '#EBF2F0';
+  const ink = m.you ? '#FFFFFF' : '#161918';
+  return `<span class="av" style="width:${size}px;height:${size}px;border-radius:50%;display:grid;place-items:center;flex:none;font-weight:700;font-size:${Math.round(size * 0.4)}px;background:${bg};color:${ink}">${esc(m.name.charAt(0).toUpperCase())}</span>`;
+}
+
+/* ---------- Rolling Numbers ---------- */
+function roll(node, text) {
+  const key = text.replace(/\d/g, '#');
+  if (node.dataset.key !== key) {
+    node.dataset.key = key; node.textContent = '';
+    let n = 0;
+    [...text].forEach((ch) => {
+      if (/\d/.test(ch)) {
+        const d = h('span', 'd'), st = h('span', 'st');
+        st.style.setProperty('--n', n++);
+        for (let i = 0; i < 10; i++) st.appendChild(h('span', '', String(i)));
+        d.appendChild(st); node.appendChild(d);
+      } else node.appendChild(h('span', 'c', esc(ch)));
+    });
+    void node.offsetWidth;
+  }
+  const cols = $$('.st', node); let i = 0;
+  [...text].forEach((ch) => { if (/\d/.test(ch)) cols[i++].style.transform = `translateY(${-Number(ch) * 10}%)`; });
+  node.setAttribute('aria-label', text);
+}
+
+/* ---------- Render ---------- */
+function renderHeader() {
+  const l = L();
+  $('#ledgerName').textContent = l.name;
+  const shown = l.members.slice(0, 4);
+  $('#headAv').innerHTML = shown.map((m) => avatar(m, 30)).join('')
+    + (l.members.length > 4 ? `<span class="av" style="width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;background:#E6EEEC;color:#636E6A">+${l.members.length - 4}</span>` : '');
+  renderMenu();
+}
+function renderMenu() {
+  $('#menuList').innerHTML = S.ledgers.map((l) => `
+    <button class="m-item ${l.id === S.activeId ? 'on' : ''}" data-id="${l.id}">
+      <span>${esc(l.name)}</span>
+      <span class="m-sub">${plural(l.members.length, 'person', 'people')}</span>
+      ${l.id === S.activeId ? '<svg class="i" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>' : ''}
+    </button>
+  `).join('') + '<button class="m-item new" id="newLedger"><span>+ New ledger</span></button>';
+}
+function renderBalance() {
+  const l = L(), total = l.expenses.reduce((a, e) => a + e.amount, 0), n = netsOf(l)[you().id];
+  const owed = n > 0.5, owe = n < -0.5;
+  roll($('#total'), inr(total));
+  $('#spendMeta').textContent = `${plural(l.expenses.length, 'expense', 'expenses')} · ${l.members.length} in`;
+  $('#netRow').dataset.state = owed ? 'owed' : owe ? 'owe' : 'even';
+  $('#netLabel').textContent = owed ? 'You are owed' : owe ? 'You owe' : 'All settled up';
+  roll($('#netAmt'), owed || owe ? inr(n) : '₹0');
+}
+function renderFriends(popId) {
+  const box = $('#friends'), l = L(), n = netsOf(l);
+  $$('.fchip[data-id]', box).forEach((c) => { if (!l.members.some((m) => m.id === c.dataset.id)) c.remove(); });
+  l.members.forEach((m) => {
+    let c = $(`.fchip[data-id="${m.id}"]`, box);
+    if (!c) {
+      c = h('button', 'fchip', `${avatar(m, 32)}<span class="fi"><b>${esc(m.name)}</b><span class="stand roll"></span></span>`);
+      c.dataset.id = m.id; box.insertBefore(c, $('#addChip'));
+      if (popId === m.id) c.classList.add('pop');
+    }
+    const v = n[m.id], cls = v > 0.5 ? 'pos' : v < -0.5 ? 'neg' : 'zero', st = $('.stand', c);
+    const was = st.dataset.cls; st.className = `stand roll ${cls}`; st.dataset.cls = cls;
+    roll(st, v > 0.5 ? '+' + inr(v) : v < -0.5 ? '−' + inr(v) : 'Settled');
+    if (was && was !== 'zero' && cls === 'zero') replay(c, 'flash', 800);
+    c.classList.toggle('sel', S.filter === m.id);
+  });
+}
+function renderSettle() {
+  const box = $('#settle'), sel = S.filter;
+  if (!sel) return box.classList.remove('open');
+  const l = L(), n = netsOf(l), ts = transfersOf(n).filter((t) => t.from === sel || t.to === sel);
+  if (!ts.length) return box.classList.remove('open');
+  const m = mem(sel), amt = ts.reduce((a, t) => a + t.amount, 0), owed = n[sel] > 0;
+  const who = m.you ? 'You' : esc(m.name);
+  $('#settleTxt').innerHTML = `${who} ${owed ? (m.you ? 'are' : 'is') + ' owed' : 'owe' + (m.you ? '' : 's')} <b>${inr(amt)}</b>`;
+  box.classList.add('open');
+}
+function visibleExpenses() {
+  const l = L(); if (!S.filter) return l.expenses;
+  return l.expenses.filter((e) => e.payer === S.filter || (e.shares[S.filter] || 0) > 0);
+}
+const when = (ts) => {
+  const d = Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(ts).setHours(0, 0, 0, 0)) / 864e5);
+  return d <= 0 ? 'Today' : d === 1 ? 'Yesterday' : `${d}d ago`;
+};
+function cardEl(e, i, opts) {
+  const ids = Object.keys(e.shares), n = ids.length, payer = mem(e.payer) || { name: '?' };
+  const vals = ids.map((k) => e.shares[k]), equal = Math.max(...vals) - Math.min(...vals) < 0.02;
+  const splitNote = n === 1 ? '1 person' : equal ? `${n} ways · ${inr2(e.amount / n)}/ea` : `Custom · ${n} people`;
+
+  const slot = h('div', 'slot'); slot.dataset.id = e.id;
+  if (S.fresh.has(e.id)) slot.classList.add('fresh');
+  else if (opts.stagger) { slot.classList.add('stagger'); slot.style.setProperty('--d', i * 38); }
+
+  const rows = ids.map((k, j) => {
+    const m = mem(k);
+    return m ? `<div class="row" style="--k:${j}">${avatar(m, 24)}<span>${esc(m.name)}</span>${k === e.payer ? '<span class="paid">paid</span>' : ''}<span class="r-amt">${inr2(e.shares[k])}</span></div>` : '';
+  }).join('');
+
+  slot.innerHTML = `<div class="in"><article class="card ${S.expanded.has(e.id) ? 'open' : ''}">
+    <button class="c-head" aria-expanded="${S.expanded.has(e.id)}">
+      <span class="ico">${svg(iconFor(e.title))}</span>
+      <span class="c-main"><b>${esc(e.title)}</b><small>${payer.you ? 'You' : esc(payer.name)} paid · ${splitNote} · ${when(e.ts)}</small></span>
+      <span class="c-amt">${inr2(e.amount)}</span>
+      <svg class="i c-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="c-body"><div class="c-inner">
+      <div class="c-rows">${rows}</div>
+      <div class="c-actions"><button class="del"><svg class="i" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg>Delete</button></div>
+    </div></div>
+  </article></div>`;
+  return slot;
+}
+function renderFeed(opts = {}) {
+  const feed = $('#feed'), list = visibleExpenses();
+  $('#feedCount').textContent = `(${list.length})`;
+  const clear = $('#feedClear'); clear.classList.toggle('show', !!S.filter);
+  if (S.filter) $('#feedClearTxt').textContent = mem(S.filter).you ? 'You' : mem(S.filter).name;
+  feed.textContent = '';
+  if (!list.length) {
+    const who = S.filter ? mem(S.filter) : null;
+    feed.appendChild(h('div', 'empty', `<b>${who ? `Nothing for ${esc(who.you ? 'you' : who.name)} yet` : 'No expenses yet'}</b><span>${who ? 'Clear the filter to see everything.' : 'Type one below — try “1200 dinner”.'}</span>`));
+    return;
+  }
+  list.forEach((e, i) => feed.appendChild(cardEl(e, i, opts)));
+  S.fresh.clear();
+}
+function renderAll(opts) { renderHeader(); renderBalance(); renderFriends(); renderSettle(); renderFeed(opts); renderDraft(); }
+function playIntro() { const s = $('#screen'); s.classList.remove('intro'); void s.offsetWidth; s.classList.add('intro'); }
+
+/* ---------- Toast ---------- */
+let toastTimer, toastUndo = null;
+function showToast(msg, undo) {
+  const t = $('#toast'), d = $('.drain', t);
+  clearTimeout(toastTimer); toastUndo = undo; $('#toastMsg').textContent = msg;
+  d.style.transition = 'none'; d.style.transform = 'scaleX(1)'; void d.offsetWidth;
+  d.style.transition = 'transform 5s linear'; d.style.transform = 'scaleX(0)';
+  t.classList.add('open'); toastTimer = setTimeout(() => t.classList.remove('open'), 5000);
+}
+$('#toastUndo').addEventListener('click', () => { clearTimeout(toastTimer); $('#toast').classList.remove('open'); const u = toastUndo; toastUndo = null; if (u) u(); });
+
+/* ---------- Interactions ---------- */
+$('#feed').addEventListener('click', (ev) => {
+  const del = ev.target.closest('.del'), headBtn = ev.target.closest('.c-head'), slot = ev.target.closest('.slot');
+  if (!slot) return;
+  const id = slot.dataset.id;
+  if (del) return deleteExpense(id, slot);
+  if (headBtn) {
+    const card = slot.querySelector('.card'), open = !card.classList.contains('open');
+    card.classList.toggle('open', open); headBtn.setAttribute('aria-expanded', open);
+    open ? S.expanded.add(id) : S.expanded.delete(id);
+  }
+});
+function deleteExpense(id, slot) {
+  const l = L(), idx = l.expenses.findIndex((e) => e.id === id); if (idx < 0) return;
+  const e = l.expenses[idx]; slot.classList.add('leaving');
+  setTimeout(() => {
+    l.expenses.splice(idx, 1); S.expanded.delete(id); renderBalance(); renderFriends(); renderSettle(); renderFeed();
+    showToast(`Deleted “${e.title}”`, () => { l.expenses.splice(idx, 0, e); S.fresh.add(e.id); renderBalance(); renderFriends(); renderSettle(); renderFeed(); });
+  }, 260);
+}
+$('#friends').addEventListener('click', (ev) => {
+  const chip = ev.target.closest('.fchip[data-id]'); if (!chip) return;
+  S.filter = S.filter === chip.dataset.id ? null : chip.dataset.id;
+  renderFriends(); renderSettle(); renderFeed({ stagger: true });
+});
+$('#feedClear').addEventListener('click', () => { S.filter = null; renderFriends(); renderSettle(); renderFeed({ stagger: true }); });
+$('#settleBtn').addEventListener('click', () => {
+  const l = L(), sel = S.filter; if (!sel) return;
+  const ts = transfersOf(netsOf(l)).filter((t) => t.from === sel || t.to === sel); if (!ts.length) return;
+  const batch = uid('b'), added = ts.map((t) => ({ id: uid('s'), batch, ...t }));
+  l.settlements.push(...added);
+  const amt = ts.reduce((a, t) => a + t.amount, 0), m = mem(sel);
+  renderBalance(); renderFriends(); renderSettle();
+  showToast(`Settled ${inr(amt)} with ${m.you ? 'the group' : m.name}`, () => { l.settlements = l.settlements.filter((s) => s.batch !== batch); renderBalance(); renderFriends(); renderSettle(); });
+});
+
+/* Add friend */
+const addChip = $('#addChip'), addInput = $('#addInput');
+$('#addOpen').addEventListener('click', () => { addChip.classList.add('editing'); setTimeout(() => addInput.focus(), 120); $('#friends').scrollTo({ left: 9999, behavior: 'smooth' }); });
+addInput.addEventListener('keydown', (e) => { if (e.key === 'Escape') { addInput.value = ''; addChip.classList.remove('editing'); } });
+addInput.addEventListener('blur', () => { setTimeout(() => { if (!addInput.value.trim()) addChip.classList.remove('editing'); }, 150); });
+$('#addForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = addInput.value.trim().replace(/\s+/g, ' '), l = L();
+  const dup = l.members.some((m) => m.name.toLowerCase() === name.toLowerCase());
+  if (!name || dup) return replay(addChip, 'shake', 350);
+  const m = { id: uid('m'), name: name.charAt(0).toUpperCase() + name.slice(1), you: false };
+  l.members.push(m); addInput.value = ''; addChip.classList.remove('editing');
+  renderHeader(); renderBalance(); renderFriends(m.id); renderDraft();
+  $('#friends').scrollTo({ left: 9999, behavior: 'smooth' });
+});
+
+/* Ledger switcher */
+const headEl = $('#head');
+$('#ledgerBtn').addEventListener('click', (e) => { e.stopPropagation(); headEl.classList.toggle('menu-open'); });
+document.addEventListener('click', (e) => { if (!e.target.closest('#menu') && !e.target.closest('#ledgerBtn')) headEl.classList.remove('menu-open'); });
+$('#menu').addEventListener('click', (e) => {
+  const item = e.target.closest('.m-item'); if (!item) return;
+  if (item.id === 'newLedger') {
+    const row = h('form', 'm-new', '<input placeholder="Ledger name" maxlength="20" aria-label="Ledger name"><button type="submit" aria-label="Create"><svg class="i" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>');
+    item.replaceWith(row); const inp = $('input', row); inp.focus();
+    row.addEventListener('submit', (ev) => {
+      ev.preventDefault(); const name = inp.value.trim(); if (!name) return;
+      const l = { id: uid('l'), name, members: [{ id: uid('m'), name: 'You', you: true }], expenses: [], settlements: [] };
+      S.ledgers.push(l); switchLedger(l.id);
+    });
+    return;
+  }
+  if (item.dataset.id && item.dataset.id !== S.activeId) switchLedger(item.dataset.id); else headEl.classList.remove('menu-open');
+});
+function switchLedger(id) {
+  S.activeId = id; S.filter = null; S.expanded.clear(); D = freshDraft(); $('#q').value = '';
+  headEl.classList.remove('menu-open'); $('#friends').scrollTo({ left: 0 });
+  renderAll(); playIntro();
+}
+
+/* ---------- Natural-Language Parser ---------- */
+const AMT = /(?:₹|rs\.?\s*)?\d[\d,]*(?:\.\d+)?\s*k?\b(?:\s*[+\-*\/x×]\s*(?:₹|rs\.?\s*)?\d[\d,]*(?:\.\d+)?\s*k?\b)*/i;
+function evalMath(src) {
+  const toks = [], re = /(\d[\d,]*(?:\.\d+)?)\s*(k?)|([+\-*\/x×])/gi; let m;
+  while ((m = re.exec(src))) toks.push(m[3] ? m[3].toLowerCase() : parseFloat(m[1].replace(/,/g, '')) * (m[2] ? 1000 : 1));
+  const out = [];
+  for (let i = 0; i < toks.length; i++) {
+    const t = toks[i];
+    if (t === '*' || t === 'x' || t === '×' || t === '/') { const a = out.pop(), b = toks[++i]; out.push(t === '/' ? a / b : a * b); } else out.push(t);
+  }
+  let v = out[0];
+  for (let i = 1; i < out.length; i += 2) v = out[i] === '-' ? v - out[i + 1] : v + out[i + 1];
+  return Number.isFinite(v) ? r2(v) : NaN;
+}
+function findMember(tok, l) {
+  const t = tok.toLowerCase();
+  if (['me', 'i', 'myself', 'my', 'you'].includes(t)) return l.members.find((m) => m.you).id;
+  if (t.length < 2) return null;
+  const m = l.members.find((x) => !x.you && (x.name.toLowerCase().startsWith(t) || t.startsWith(x.name.toLowerCase())));
+  return m ? m.id : null;
+}
+function scanNames(tail, l) {
+  let pos = 0, end = 0; const ids = [], re = /^\s*(?:(,|&)|([A-Za-z]+))/;
+  for (;;) {
+    const m = re.exec(tail.slice(pos)); if (!m) break;
+    if (m[1]) { pos += m[0].length; continue; }
+    const w = m[2].toLowerCase(); if (w === 'and') { pos += m[0].length; continue; }
+    const id = findMember(w, l); if (!id) break;
+    ids.push(id); pos += m[0].length; end = pos;
+  }
+  return { ids, end };
+}
+function parseExpense(text, l) {
+  const res = { valid: false, amount: 0, expr: '', hasOp: false, title: '', payerId: null, splitIds: null };
+  const a = AMT.exec(text); if (!a) return res;
+  const amount = evalMath(a[0].replace(/₹|rs\.?/gi, ''));
+  if (!(amount > 0)) return res;
+  res.valid = true; res.amount = amount; res.expr = a[0].trim().replace(/\s+/g, ''); res.hasOp = /[+\-*\/x×]/i.test(res.expr.replace(/^-/, ''));
+  let w = text.slice(0, a.index) + ' ' + text.slice(a.index + a[0].length);
+  const all = l.members.map((m) => m.id);
+
+  let m = /\b(?:paid\s+by|by)\s+([a-z]+)\b/i.exec(w), id = m && findMember(m[1], l);
+  if (id) { res.payerId = id; w = w.replace(m[0], ' '); }
+  else if ((m = /\b([a-z]+)\s+paid\b/i.exec(w)) && (id = findMember(m[1], l))) { res.payerId = id; w = w.replace(m[0], ' '); }
+  const payer = res.payerId || l.members.find((x) => x.you).id;
+
+  const ex = /\b(?:except|excluding|exclude|without|minus)\s+/i.exec(w);
+  if (ex) {
+    const start = ex.index + ex[0].length, { ids, end } = scanNames(w.slice(start), l);
+    if (ids.length) { res.splitIds = all.filter((x) => !ids.includes(x)); w = w.slice(0, ex.index) + ' ' + w.slice(start + end); }
+  }
+  if (!res.splitIds) {
+    const wi = /\b(?:split\s+)?(with|between|among)\s+/i.exec(w);
+    if (wi) {
+      const start = wi.index + wi[0].length, { ids, end } = scanNames(w.slice(start), l);
+      if (ids.length) { res.splitIds = all.filter((x) => ids.includes(x) || (wi[1].toLowerCase() === 'with' && x === payer)); w = w.slice(0, wi.index) + ' ' + w.slice(start + end); }
+    }
+  }
+  if (!res.splitIds && /\b(?:split\s+)?(?:among\s+|between\s+|with\s+)?(?:equally|evenly|everyone|everybody|all)\b/i.test(w)) {
+    res.splitIds = all; w = w.replace(/\b(?:split\s+)?(?:among\s+|between\s+|with\s+)?(?:equally|evenly|everyone|everybody|all)\b/i, ' ');
+  }
+  w = w.replace(/\bsplit\b/gi, ' ').replace(/[,.;]+/g, ' ').replace(/^\s*(?:for|on|at|of)\s+/i, '').replace(/\s+(?:for|on|at|of|with|by|paid)\s*$/i, '').replace(/\s+/g, ' ').trim();
+  res.title = w ? (w.charAt(0).toUpperCase() + w.slice(1)).slice(0, 30) : '';
+  return res;
+}
+
+/* ---------- Adaptive Bar ---------- */
+const q = $('#q'), bar = $('#bar');
+let debounce, typingRun = 0;
+function onInput() {
+  clearTimeout(debounce);
+  if (!q.value.trim()) { bar.classList.remove('thinking'); D = freshDraft(); renderDraft(); return; }
+  bar.classList.add('thinking');
+  debounce = setTimeout(() => { bar.classList.remove('thinking'); reparse(); }, 300);
+}
+function reparse() {
+  const p = parseExpense(q.value, L()); D.p = p;
+  if (p.payerId) { D.payerId = p.payerId; D.payerSrc = 'text'; } else if (D.payerSrc === 'text') { D.payerId = null; D.payerSrc = null; }
+  if (p.splitIds) { D.splitIds = p.splitIds; D.splitSrc = 'text'; } else if (D.splitSrc === 'text') { D.splitIds = null; D.splitSrc = null; }
+  if (!p.valid) D.picking = null;
+  renderDraft();
+}
+q.addEventListener('input', onInput);
+q.addEventListener('keydown', () => { typingRun++; });
+
+const payerId = () => D.payerId || you().id;
+const payerLabel = () => { const m = mem(payerId()); return m ? (m.you ? 'You' : m.name) : 'You'; };
+function splitLabel() {
+  const l = L(), ids = D.splitIds || [];
+  if (ids.length === l.members.length) return `All ${ids.length}`;
+  const out = l.members.filter((m) => !ids.includes(m.id));
+  return out.length <= ids.length ? 'Excl. ' + out.map((m) => m.name).join(', ') : ids.map((i) => nameOf(i)).join(' + ');
+}
+const TOKENS = {
+  amt: { show: (p) => p.valid, html: (p) => (p.hasOp ? `<small>${esc(p.expr)} =</small>` : '') + inr2(p.amount) },
+  title: { show: (p) => p.valid && p.title, html: (p) => esc(p.title) },
+  payer: { show: (p) => p.valid, html: () => `${esc(payerLabel())} paid` },
+  split: { show: (p) => p.valid && D.splitIds && D.splitIds.length, html: () => esc(splitLabel()) }
+};
+function renderTokens() {
+  const p = D.p, box = $('#tokens'); let order = 0;
+  box.classList.toggle('open', !!(p && p.valid));
+  $$('.tk').forEach((tk) => {
+    const def = TOKENS[tk.dataset.k], show = !!(p && p.valid && def.show(p));
+    if (show) {
+      const html = def.html(p), changed = tk.innerHTML !== html;
+      if (!tk.classList.contains('on')) { tk.style.transitionDelay = (order++ * 80) + 'ms'; tk.classList.add('on'); }
+      else { tk.style.transitionDelay = '0ms'; if (changed) replay(tk, 'bump', 340); }
+      if (changed) tk.innerHTML = html;
+    } else { tk.style.transitionDelay = '0ms'; tk.classList.remove('on'); }
+  });
+}
+function renderStrip(bounceId) {
+  const l = L(), p = D.p, box = $('#split'), inn = $('#splitIn');
+  if (!p || !p.valid) { box.classList.remove('open'); return; }
+  const n = l.members.length; let html;
+  const avb = (m, cls, act) => `<button type="button" class="avb ${cls}" data-act="${act}" data-id="${m.id}">${avatar(m, 34)}<span>${esc(m.you ? 'You' : m.name)}</span></button>`;
+  if (D.picking === 'payer') {
+    html = `<div class="s-row"><span class="s-q">Who paid?</span><div class="av-row">${l.members.map((m) => avb(m, m.id === payerId() ? 'sel' : '', 'payer')).join('')}</div></div>`;
+  } else if (D.picking === 'exclude') {
+    const ids = D.splitIds || l.members.map((m) => m.id);
+    html = `<div class="s-row"><span class="s-q">Who’s in?</span><div class="av-row">${l.members.map((m) => avb(m, ids.includes(m.id) ? '' : 'off', 'toggle')).join('')}</div></div>
+      <div class="s-foot"><span class="s-sum"><b>${inr2(p.amount / ids.length)}</b> each · ${plural(ids.length, 'person', 'people')}</span><button type="button" class="pill-b dark" data-act="done">Done</button></div>`;
+  } else if (!D.splitIds) {
+    html = `<div class="s-row"><span class="s-q">Split among all ${n}?</span></div><div class="pills"><button type="button" class="pill-b" data-act="all">All ${n} <em>${inr2(p.amount / n)} ea</em></button><button type="button" class="pill-b" data-act="exclude">Exclude someone</button><button type="button" class="pill-b" data-act="custom">Custom</button></div>`;
+  } else {
+    const k = D.splitIds.length;
+    html = `<div class="s-foot" style="margin-top:0"><span class="s-sum"><b>${inr2(p.amount / k)}</b> each · ${plural(k, 'person', 'people')}</span><button type="button" class="pill-b" data-act="exclude">Change</button><button type="button" class="pill-b dark" data-act="add">Add expense</button></div>`;
+  }
+  if (inn.dataset.h !== html) { inn.innerHTML = html; inn.dataset.h = html; }
+  box.classList.add('open');
+  if (bounceId) { const b = $(`.avb[data-id="${bounceId}"]`, inn); if (b) replay(b, 'bounce', 360); }
+}
+function renderDraft(bounceId) { renderTokens(); renderStrip(bounceId); bar.classList.toggle('ready', !!(D.p && D.p.valid)); }
+
+$('#splitIn').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const l = L(), allIds = l.members.map((m) => m.id), act = b.dataset.act;
+  if (act === 'all') { D.splitIds = allIds; D.splitSrc = 'pick'; D.picking = null; }
+  else if (act === 'exclude') { if (!D.splitIds) D.splitIds = allIds; D.splitSrc = 'pick'; D.picking = 'exclude'; }
+  else if (act === 'done') D.picking = null;
+  else if (act === 'payer') { D.payerId = b.dataset.id; D.payerSrc = 'pick'; D.picking = null; }
+  else if (act === 'toggle') {
+    const id = b.dataset.id, cur = D.splitIds || allIds, has = cur.includes(id);
+    if (has && cur.length === 1) return replay(b, 'bounce', 360);
+    D.splitIds = allIds.filter((x) => (x === id ? !has : cur.includes(x))); D.splitSrc = 'pick';
+    return renderDraft(id);
+  }
+  else if (act === 'custom') return openSheet({ title: D.p.title, amount: D.p.amount, payer: payerId(), mode: 'custom', ids: allIds });
+  else if (act === 'add') return commit();
+  renderDraft();
+});
+$('#tokens').addEventListener('click', (e) => {
+  const tk = e.target.closest('.tk'); if (!tk) return;
+  const k = tk.dataset.k;
+  if (k === 'payer') D.picking = D.picking === 'payer' ? null : 'payer';
+  else if (k === 'split') { if (!D.splitIds) D.splitIds = L().members.map((m) => m.id); D.picking = D.picking === 'exclude' ? null : 'exclude'; }
+  else { replay(tk, 'bump', 340); q.focus(); }
+  renderDraft();
+});
+function addExpense(e) {
+  const l = L(); l.expenses.unshift(e); S.fresh.add(e.id); S.filter = null;
+  renderBalance(); renderFriends(); renderSettle(); renderFeed();
+  const s = $('#screen'); s.scrollTo({ top: Math.max(0, $('#feedHead').offsetTop - 70), behavior: 'smooth' });
+  showToast(`Added “${e.title}” · ${inr(e.amount)}`, () => { l.expenses = l.expenses.filter((x) => x.id !== e.id); renderBalance(); renderFriends(); renderSettle(); renderFeed(); });
+}
+function commit() {
+  const p = D.p; if (!p || !p.valid) return;
+  const ids = D.splitIds && D.splitIds.length ? D.splitIds : L().members.map((m) => m.id);
+  const e = { id: uid('e'), title: p.title || 'Expense', amount: p.amount, payer: payerId(), shares: equalShares(p.amount, ids), ts: Date.now() };
+  q.value = ''; D = freshDraft(); renderDraft(); addExpense(e);
+}
+bar.addEventListener('submit', (e) => { e.preventDefault(); clearTimeout(debounce); bar.classList.remove('thinking'); if (q.value.trim()) reparse(); commit(); });
+
+/* ---------- Manual Form Sheet ---------- */
+const SH = { title: '', amount: '', payer: null, ids: new Set(), mode: 'equal', custom: {} };
+function openSheet(pre = {}) {
+  const l = L();
+  Object.assign(SH, { title: pre.title || '', amount: pre.amount ? String(pre.amount) : '', payer: pre.payer || you().id, ids: new Set(pre.ids || l.members.map((m) => m.id)), mode: pre.mode || 'equal', custom: {} });
+  $('#sheetBody').innerHTML = `
+    <label class="f"><span class="l">What for</span><input class="t" id="shTitle" placeholder="Dinner" maxlength="30" value="${esc(SH.title)}"></label>
+    <label class="f"><span class="l">Amount</span><div class="amt-in"><b>₹</b><input id="shAmt" inputmode="decimal" placeholder="0" value="${esc(SH.amount)}"></div></label>
+    <div class="f"><span class="l">Paid by</span><div class="av-row" id="shPayer"></div></div>
+    <div class="f"><span class="l">Split</span><div class="seg" id="shMode" data-m="${SH.mode}"><i></i><button type="button" data-m="equal">Equally</button><button type="button" data-m="custom">Custom</button></div><div class="chk" id="shMembers"></div></div>
+    <div class="sh-sum" id="shSum"></div><button type="button" class="cta" id="shAdd">Add expense</button>`;
+  renderSheet();
+  $('#sheetWrap').classList.add('open'); $('#sheetWrap').setAttribute('aria-hidden', 'false');
+  if (!pre.title) setTimeout(() => $('#shTitle').focus({ preventScroll: true }), 300);
+}
+function closeSheet() { $('#sheetWrap').classList.remove('open'); $('#sheetWrap').setAttribute('aria-hidden', 'true'); }
+function renderSheet() {
+  const l = L();
+  $('#shPayer').innerHTML = l.members.map((m) => `<button type="button" class="avb ${m.id === SH.payer ? 'sel' : ''}" data-payer="${m.id}">${avatar(m, 34)}<span>${esc(m.you ? 'You' : m.name)}</span></button>`).join('');
+  $$('#shMode button').forEach((b) => b.classList.toggle('on', b.dataset.m === SH.mode)); $('#shMode').dataset.m = SH.mode;
+  $('#shMembers').innerHTML = l.members.map((m) => (SH.mode === 'equal'
+    ? `<button type="button" class="chk-row ${SH.ids.has(m.id) ? 'on' : ''}" data-m="${m.id}">${avatar(m, 30)}<span>${esc(m.you ? 'You' : m.name)}</span><span class="box"><svg class="i" viewBox="0 0 24 24" style="width:13px;height:13px;stroke-width:3"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></button>`
+    : `<div class="chk-row ${SH.custom[m.id] > 0 ? 'on' : ''}" data-row="${m.id}">${avatar(m, 30)}<span>${esc(m.you ? 'You' : m.name)}</span><span class="ci">₹<input inputmode="decimal" data-c="${m.id}" placeholder="0" value="${SH.custom[m.id] || ''}"></span></div>`
+  )).join('');
+  updateSum();
+}
+const shAmount = () => parseFloat(($('#shAmt') || {}).value) || 0;
+function updateSum(err) {
+  const s = $('#shSum'), amt = shAmount(); s.classList.toggle('err', !!err);
+  if (err) return (s.textContent = err);
+  if (SH.mode === 'equal') s.innerHTML = amt && SH.ids.size ? `<b>${inr2(amt / SH.ids.size)}</b> each · ${plural(SH.ids.size, 'person', 'people')}` : 'Pick who’s in.';
+  else {
+    const sum = r2(Object.values(SH.custom).reduce((a, v) => a + (v > 0 ? v : 0), 0)), left = r2(amt - sum);
+    s.innerHTML = !amt ? 'Enter the amount first.' : Math.abs(left) < 0.01 ? '<b>All assigned</b> ✓' : left > 0 ? `<b>${inr2(left)}</b> left to assign` : `<b>${inr2(-left)}</b> over the total`;
+  }
+}
+$('#sheetBody').addEventListener('click', (e) => {
+  const pay = e.target.closest('[data-payer]'), mode = e.target.closest('#shMode button'), mb = e.target.closest('[data-m].chk-row');
+  if (pay) { SH.payer = pay.dataset.payer; renderSheet(); }
+  else if (mode) { SH.mode = mode.dataset.m; renderSheet(); }
+  else if (mb) { const id = mb.dataset.m; SH.ids.has(id) ? SH.ids.delete(id) : SH.ids.add(id); mb.classList.toggle('on'); updateSum(); }
+  else if (e.target.closest('#shAdd')) submitSheet();
+});
+$('#sheetBody').addEventListener('input', (e) => {
+  if (e.target.dataset.c) { const v = parseFloat(e.target.value); SH.custom[e.target.dataset.c] = v > 0 ? v : 0; e.target.closest('.chk-row').classList.toggle('on', v > 0); }
+  updateSum();
+});
+function submitSheet() {
+  const amt = shAmount(), cta = $('#shAdd'); let shares;
+  if (!(amt > 0)) { replay(cta, 'shake', 350); return updateSum('Enter an amount.'); }
+  if (SH.mode === 'equal') { if (!SH.ids.size) { replay(cta, 'shake', 350); return updateSum('Pick at least one person.'); } shares = equalShares(amt, L().members.filter((m) => SH.ids.has(m.id)).map((m) => m.id)); }
+  else {
+    shares = {}; let sum = 0; for (const id in SH.custom) if (SH.custom[id] > 0) { shares[id] = r2(SH.custom[id]); sum += shares[id]; }
+    if (Math.abs(sum - amt) > 0.01) { replay(cta, 'shake', 350); return updateSum(`Amounts add up to ${inr2(sum)} — should be ${inr2(amt)}.`); }
+  }
+  const title = ($('#shTitle').value.trim() || 'Expense'); closeSheet(); q.value = ''; D = freshDraft(); renderDraft();
+  addExpense({ id: uid('e'), title: title.charAt(0).toUpperCase() + title.slice(1), amount: r2(amt), payer: SH.payer, shares, ts: Date.now() });
+}
+$('#formBtn').addEventListener('click', () => { const p = D.p && D.p.valid ? D.p : null; openSheet(p ? { title: p.title, amount: p.amount, payer: payerId(), ids: D.splitIds } : {}); });
+$('#backdrop').addEventListener('click', closeSheet);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
+
+/* ---------- Demo Panel ---------- */
+async function typeInto(text) {
+  const run = ++typingRun; D = freshDraft(); q.value = ''; renderDraft(); q.focus({ preventScroll: true });
+  for (const ch of text) { if (run !== typingRun) return; q.value += ch; onInput(); await wait(24 + Math.random() * 24); }
+}
+$$('.flow').forEach((b) => b.addEventListener('click', () => typeInto(b.dataset.flow)));
+$('#reset').addEventListener('click', () => {
+  S.ledgers = seed(); S.activeId = S.ledgers[0].id; S.filter = null; S.expanded.clear(); D = freshDraft(); q.value = ''; typingRun++;
+  $('#toast').classList.remove('open'); closeSheet(); renderAll(); playIntro();
+});
+
+function fit() { const s = innerWidth > 520 ? Math.min(1, (innerHeight - 40) / 884) : 1; document.documentElement.style.setProperty('--fit', s.toFixed(3)); }
+addEventListener('resize', fit); fit();
+
+renderAll(); playIntro();
+})();
+</script>
 </body>
 </html>
