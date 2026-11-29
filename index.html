@@ -5,71 +5,70 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Sqre — Split expenses with a sentence</title>
 <meta name="description" content="A calm, single-screen prototype for group expense splitting.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%231E201F'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2347B891'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%23181A19'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2343C596'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================================
-   Sqre — Two-Tone Dark Hero + Crisp Light Feed
+   Sqre — Obsidian Metallic Hero + Crisp Light Feed
    ========================================================================== */
 
 :root {
   /* Stage & Light Feed Surfaces */
-  --stage: #E9ECEA;
-  --canvas: #F8F9F8;
+  --stage: #E6EAE8;
+  --canvas: #F7F8F7;
   --surface: #FFFFFF;
-  --soft: #F1F4F2;
-  --line: rgba(22, 25, 24, 0.07);
-  --line-strong: rgba(22, 25, 24, 0.14);
+  --soft: #EFF2F0;
+  --line: rgba(20, 23, 22, 0.07);
+  --line-strong: rgba(20, 23, 22, 0.14);
 
   /* Dark Hero Surfaces */
-  --hero-bg: #1F2120;
-  --hero-card: #292B2A;
-  --hero-chip: #2D302E;
-  --hero-pill: #1A1C1B;
+  --hero-bg: #171918;
+  --hero-chip: #252826;
+  --hero-pill: #131514;
   --hero-line: rgba(255, 255, 255, 0.08);
-  --hero-line-strong: rgba(255, 255, 255, 0.18);
+  --hero-line-strong: rgba(255, 255, 255, 0.16);
   --hero-ink: #FFFFFF;
-  --hero-ink-2: #A6AEAA;
-  --hero-ink-3: #767E7A;
+  --hero-ink-2: #A0A8A4;
+  --hero-ink-3: #6D7571;
 
   /* Light Ink */
-  --ink: #161918;
-  --ink-2: #636E6A;
-  --ink-3: #939F9B;
+  --ink: #151817;
+  --ink-2: #626C68;
+  --ink-3: #929D99;
 
-  /* Semantic Accents (Tuned for both Dark Hero & Light Feed) */
-  --mint: #248F69;
-  --mint-bright: #43C596;
-  --mint-bg: #ECF7F3;
-  --mint-border: rgba(36, 143, 105, 0.3);
+  /* Semantic Accents */
+  --mint: #238C67;
+  --mint-bright: #48CC9C;
+  --mint-bg: #EBF7F2;
+  --mint-border: rgba(35, 140, 103, 0.3);
 
-  --clay: #C84E36;
-  --clay-bright: #EE6044;
+  --clay: #C74C34;
+  --clay-bright: #F26448;
   --clay-bg: #FDF2EF;
-  --clay-border: rgba(200, 78, 54, 0.3);
+  --clay-border: rgba(199, 76, 52, 0.3);
 
-  --sky: #337CA0;
+  --sky: #317A9E;
   --sky-bg: #EFF7FB;
-  --sky-border: rgba(51, 124, 160, 0.3);
+  --sky-border: rgba(49, 122, 158, 0.3);
 
-  /* Soft Pastel Icon Tints (Light Feed) */
-  --ic-amber-bg: #FDF5E8; --ic-amber-ink: #C58A36;
-  --ic-lav-bg: #F2F0FC;   --ic-lav-ink: #6B5CC8;
-  --ic-rose-bg: #FDF0F0;  --ic-rose-ink: #D45B5B;
-  --ic-sage-bg: #EEF6F1;  --ic-sage-ink: #4E8A6A;
-  --ic-slate-bg: #F1F3F5; --ic-slate-ink: #5A6570;
+  /* Soft Pastel Icon Tints */
+  --ic-amber-bg: #FDF5E8; --ic-amber-ink: #C28632;
+  --ic-lav-bg: #F2F0FC;   --ic-lav-ink: #6A5BC6;
+  --ic-rose-bg: #FDF0F0;  --ic-rose-ink: #D25858;
+  --ic-sage-bg: #EDF6F0;  --ic-sage-ink: #4A8766;
+  --ic-slate-bg: #F0F2F4; --ic-slate-ink: #58636E;
 
   /* Typography */
   --serif: "Newsreader", Georgia, serif;
   --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   /* Elevation */
-  --shadow-xs: 0 1px 2px rgba(22, 25, 24, 0.03);
-  --shadow-card: 0 6px 20px -8px rgba(22, 25, 24, 0.07), 0 1px 2px rgba(22, 25, 24, 0.03);
-  --shadow-float: 0 16px 36px -12px rgba(22, 25, 24, 0.16), 0 4px 10px -2px rgba(22, 25, 24, 0.05);
-  --shadow-phone: 0 0 0 10px #141514, 0 0 0 11.5px rgba(255, 255, 255, 0.55), 0 40px 80px -28px rgba(22, 25, 24, 0.28);
+  --shadow-xs: 0 1px 2px rgba(20, 23, 22, 0.03);
+  --shadow-card: 0 8px 22px -10px rgba(20, 23, 22, 0.08), 0 1px 2px rgba(20, 23, 22, 0.03);
+  --shadow-float: 0 18px 38px -12px rgba(20, 23, 22, 0.18), 0 4px 10px -2px rgba(20, 23, 22, 0.05);
+  --shadow-phone: 0 0 0 10px #111312, 0 0 0 11.5px rgba(255, 255, 255, 0.55), 0 44px 86px -28px rgba(20, 23, 22, 0.32);
 
   /* Motion */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -95,7 +94,7 @@ body {
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
   background-color: var(--stage);
-  background-image: linear-gradient(155deg, #E4EAE7 0%, #EFF2F0 55%, #E7ECEF 100%);
+  background-image: linear-gradient(155deg, #DFE6E3 0%, #ECEFED 55%, #E3E8EC 100%);
 }
 button {
   font: inherit;
@@ -124,7 +123,7 @@ svg.i {
 
 /* ---------- Desktop Stage & Side Panel ---------- */
 .stage { display: flex; align-items: center; gap: 64px; zoom: var(--fit); }
-.panel { width: 288px; display: grid; gap: 26px; }
+.panel { width: 290px; display: grid; gap: 26px; }
 .logo { display: flex; align-items: center; gap: 11px; font-family: var(--serif); font-size: 30px; font-weight: 600; letter-spacing: -0.02em; }
 .logo-mark {
   width: 30px;
@@ -133,6 +132,7 @@ svg.i {
   background: var(--hero-bg);
   display: grid;
   place-items: center;
+  box-shadow: 0 6px 14px -4px rgba(20, 23, 22, 0.35);
 }
 .logo-mark i { width: 10px; height: 10px; border-radius: 50%; background: var(--mint-bright); display: block; }
 .panel p.tag { margin-top: 6px; font-size: 14px; line-height: 1.55; color: var(--ink-2); }
@@ -146,7 +146,7 @@ svg.i {
   padding: 13px 14px;
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.82);
   backdrop-filter: blur(8px);
   text-align: left;
 }
@@ -224,10 +224,11 @@ svg.i {
 /* ---------- Dark Top Hero Section ---------- */
 .hero {
   background: var(--hero-bg);
+  background-image: radial-gradient(340px 220px at 80% 0%, rgba(255, 255, 255, 0.04) 0%, transparent 70%);
   color: var(--hero-ink);
-  padding: 52px 18px 20px;
-  border-radius: 0 0 30px 30px;
-  box-shadow: 0 10px 30px -12px rgba(20, 22, 21, 0.35);
+  padding: 52px 18px 22px;
+  border-radius: 0 0 32px 32px;
+  box-shadow: 0 14px 36px -14px rgba(15, 17, 16, 0.45);
 }
 .intro .hero > *, .intro .feed-wrap > * { animation: rise 0.45s var(--ease) both; }
 .intro .hero > *:nth-child(1) { animation-delay: 0ms; }
@@ -237,7 +238,7 @@ svg.i {
 .intro .feed-wrap > *:nth-child(2) { animation-delay: 180ms; }
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
 
-/* ---------- Header & Ledger Switcher (Dark Theme) ---------- */
+/* ---------- Header & Ledger Switcher ---------- */
 .head {
   position: relative;
   z-index: 7;
@@ -259,12 +260,13 @@ svg.i {
   font-weight: 600;
   letter-spacing: -0.01em;
 }
-.pill-btn:hover { background: #363937; }
+.pill-btn:hover { background: #303432; }
 .pill-btn .dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: var(--mint-bright);
+  box-shadow: 0 0 8px rgba(72, 204, 156, 0.6);
 }
 .pill-btn .chev { color: var(--hero-ink-2); transition: transform 0.24s var(--ease); }
 .head.menu-open .chev { transform: rotate(180deg); }
@@ -280,10 +282,10 @@ svg.i {
   width: 244px;
   padding: 6px;
   border-radius: 18px;
-  background: #2B2D2C;
+  background: #262927;
   border: 1px solid var(--hero-line-strong);
   color: var(--hero-ink);
-  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 22px 44px -12px rgba(0, 0, 0, 0.55);
   transform-origin: 20px -6px;
   opacity: 0;
   transform: scale(0.95) translateY(-4px);
@@ -317,14 +319,113 @@ svg.i {
 }
 .m-new button { width: 38px; border-radius: 10px; background: var(--mint-bright); color: var(--hero-bg); display: grid; place-items: center; }
 
-/* ---------- Dark Summary Card ---------- */
+/* ---------- Interactive Brushed-Titanium Metallic Card (Total Spend ONLY) ---------- */
+.metal-stage {
+  perspective: 950px;
+  position: relative;
+  z-index: 2;
+}
 .summary-card {
-  border-radius: 22px;
-  background: var(--hero-card);
-  border: 1px solid var(--hero-line);
-  padding: 20px 18px 16px;
+  --mx: 50%;
+  --my: 30%;
+  --rx: 0deg;
+  --ry: 0deg;
+  --glare: 0;
+
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  padding: 22px 20px 18px;
   display: grid;
-  gap: 16px;
+  gap: 18px;
+  cursor: grab;
+  user-select: none;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.6s var(--ease), box-shadow 0.4s var(--ease);
+
+  /* Brushed gunmetal / titanium surface */
+  background:
+    repeating-linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0.014) 0px,
+      rgba(255, 255, 255, 0.014) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(138deg, #323634 0%, #222524 38%, #2B2F2D 68%, #1B1D1C 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+    0 20px 38px -18px rgba(0, 0, 0, 0.72),
+    0 2px 6px rgba(0, 0, 0, 0.35);
+}
+.summary-card.tilting {
+  cursor: grabbing;
+  transition: transform 0.08s linear, box-shadow 0.2s ease;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5),
+    0 28px 48px -16px rgba(0, 0, 0, 0.85),
+    0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Fine metallic grain layer */
+.metal-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.065;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Dynamic specular glare that follows pointer/touch */
+.metal-sheen {
+  position: absolute;
+  inset: -40%;
+  pointer-events: none;
+  opacity: var(--glare);
+  transition: opacity 0.35s var(--ease);
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(
+      260px circle at var(--mx) var(--my),
+      rgba(255, 255, 255, 0.26) 0%,
+      rgba(205, 232, 222, 0.1) 28%,
+      rgba(255, 230, 210, 0.04) 48%,
+      transparent 68%
+    );
+}
+
+/* Subtle idle metallic light sweep */
+.metal-sweep {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 28%,
+    rgba(255, 255, 255, 0.04) 42%,
+    rgba(255, 255, 255, 0.14) 50%,
+    rgba(255, 255, 255, 0.04) 58%,
+    transparent 72%
+  );
+  transform: translateX(-130%);
+  animation: metalSweep 7.5s var(--ease) infinite;
+}
+.summary-card.tilting .metal-sweep { opacity: 0; }
+@keyframes metalSweep {
+  0%, 62% { transform: translateX(-130%); }
+  100% { transform: translateX(130%); }
+}
+
+/* Engraved content sits slightly elevated on Z */
+.sum-top, .sum-divider, .sum-net {
+  position: relative;
+  z-index: 2;
+  transform: translateZ(12px);
 }
 .sum-top {
   display: flex;
@@ -333,32 +434,39 @@ svg.i {
   gap: 12px;
 }
 .sum-label {
-  font-size: 12.5px;
-  font-weight: 500;
-  color: var(--hero-ink-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.56);
 }
 .sum-total {
   font-family: var(--serif);
-  font-size: 40px;
+  font-size: 42px;
   font-weight: 500;
   letter-spacing: -0.025em;
-  line-height: 1.05;
-  margin-top: 4px;
-  color: var(--hero-ink);
+  line-height: 1.15;
+  margin-top: 6px;
+  color: #F4F7F5;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
 }
 .sum-meta {
   padding: 5px 11px;
   border-radius: 999px;
-  background: var(--hero-pill);
-  border: 1px solid var(--hero-line);
+  background: rgba(14, 16, 15, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   font-size: 11.5px;
   font-weight: 600;
-  color: var(--hero-ink-2);
+  color: #C2CAC6;
   white-space: nowrap;
 }
 .sum-divider {
   height: 1px;
-  background: var(--hero-line);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
 }
 .sum-net {
   display: flex;
@@ -377,15 +485,15 @@ svg.i {
   border-radius: 50%;
   background: var(--hero-ink-3);
 }
-.sum-net[data-state="owed"] .net-dot { background: var(--mint-bright); }
-.sum-net[data-state="owe"] .net-dot { background: var(--clay-bright); }
+.sum-net[data-state="owed"] .net-dot { background: var(--mint-bright); box-shadow: 0 0 8px rgba(72, 204, 156, 0.55); }
+.sum-net[data-state="owe"] .net-dot { background: var(--clay-bright); box-shadow: 0 0 8px rgba(242, 100, 72, 0.55); }
 .sum-net-label {
   font-size: 13.5px;
   font-weight: 500;
-  color: #D2D8D5;
+  color: #D4DBD8;
 }
 .sum-net-val {
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--hero-ink-2);
@@ -416,12 +524,12 @@ svg.i {
   border: 1px solid var(--hero-line);
   color: var(--hero-ink);
 }
-.fchip:hover { background: #343735; }
-.fchip.sel { border-color: var(--hero-ink); box-shadow: 0 0 0 1px var(--hero-ink); background: #363937; }
+.fchip:hover { background: #2F3331; }
+.fchip.sel { border-color: var(--hero-ink); box-shadow: 0 0 0 1px var(--hero-ink); background: #333735; }
 .fchip.pop { animation: pop 0.4s var(--spring); }
 .fchip.flash { animation: flash 0.8s var(--ease); }
 @keyframes pop { from { transform: scale(0.78); opacity: 0; } }
-@keyframes flash { 30% { box-shadow: 0 0 0 4px rgba(67, 197, 150, 0.3); } }
+@keyframes flash { 30% { box-shadow: 0 0 0 4px rgba(72, 204, 156, 0.3); } }
 .fi { display: grid; text-align: left; gap: 1px; }
 .fi b { font-size: 13px; font-weight: 600; line-height: 1.2; color: var(--hero-ink); }
 .stand { font-size: 11.5px; font-weight: 600; line-height: 1.2; }
@@ -500,7 +608,7 @@ svg.i {
   margin-top: 12px;
   padding: 10px 10px 10px 16px;
   border-radius: 16px;
-  background: var(--hero-card);
+  background: #232625;
   border: 1px solid var(--hero-line-strong);
 }
 .settle .s-txt { font-size: 13px; font-weight: 500; flex: 1; color: var(--hero-ink); }
@@ -516,7 +624,7 @@ svg.i {
 
 /* ---------- Light Feed Area ---------- */
 .feed-wrap {
-  padding: 20px 18px 0;
+  padding: 22px 18px 0;
 }
 .feed-head {
   display: flex;
@@ -682,7 +790,7 @@ svg.i {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  background: linear-gradient(to top, var(--canvas) 78%, rgba(248, 249, 248, 0));
+  background: linear-gradient(to top, var(--canvas) 78%, rgba(247, 248, 247, 0));
 }
 .toast-in {
   position: relative;
@@ -803,7 +911,6 @@ svg.i {
 .bar:focus-within .lead-ic { color: var(--ink); }
 .bar.thinking .lead-ic { animation: spin 0.9s linear infinite; color: var(--mint); }
 @keyframes spin { to { transform: rotate(360deg); } }
-/* 16px prevents iOS Safari auto-zoom on focus */
 .bar input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 16px; font-weight: 500; padding: 9px 4px; }
 .bar input::placeholder { color: var(--ink-3); font-size: 14px; }
 .round { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; font-size: 18px; }
@@ -824,7 +931,7 @@ svg.i {
 /* ---------- Manual Add / Edit Form Sheet ---------- */
 .sheet-wrap { position: absolute; inset: 0; z-index: 12; pointer-events: none; }
 .sheet-wrap.open { pointer-events: auto; }
-.backdrop { position: absolute; inset: 0; background: rgba(20, 22, 21, 0.45); backdrop-filter: blur(3px); opacity: 0; transition: opacity 0.24s var(--ease); }
+.backdrop { position: absolute; inset: 0; background: rgba(18, 20, 19, 0.48); backdrop-filter: blur(3px); opacity: 0; transition: opacity 0.24s var(--ease); }
 .sheet-wrap.open .backdrop { opacity: 1; }
 .sheet {
   position: absolute;
@@ -865,7 +972,7 @@ svg.i {
 .seg { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 999px; background: var(--soft); }
 .seg button { position: relative; z-index: 1; padding: 8px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
 .seg button.on { color: var(--ink); }
-.seg i { position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 999px; background: var(--surface); box-shadow: 0 2px 6px rgba(22, 25, 24, 0.08); transition: transform 0.26s var(--ease); }
+.seg i { position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 999px; background: var(--surface); box-shadow: 0 2px 6px rgba(20, 23, 22, 0.08); transition: transform 0.26s var(--ease); }
 .seg[data-m="custom"] i { transform: translateX(100%); }
 .chk { display: grid; gap: 8px; }
 .chk-row {
@@ -916,7 +1023,7 @@ svg.i {
 .roll .st span { display: block; height: 1.15em; }
 .roll .c { display: inline-block; height: 1.15em; white-space: pre; }
 
-/* ---------- Responsive Mobile Lock (No Sliding, No Auto-Zoom) ---------- */
+/* ---------- Responsive Mobile Lock ---------- */
 @media (max-width: 880px) { .panel { display: none; } }
 @media (max-width: 520px) {
   body {
@@ -939,6 +1046,7 @@ svg.i {
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0ms !important; }
+  .summary-card { transform: none !important; }
 }
 </style>
 </head>
@@ -968,10 +1076,10 @@ svg.i {
       </div>
     </div>
     <ul class="tips">
+      <li>Hover or drag the metallic Total spend card</li>
       <li>Tap a friend to filter and settle up</li>
-      <li>Tap an expense card to inspect, edit, or delete</li>
+      <li>Tap any expense to inspect, edit, or delete</li>
       <li>Edit, delete, and settle include a 5s undo</li>
-      <li>Tap the form icon for manual entry</li>
     </ul>
     <button class="reset" id="reset">Reset demo</button>
   </aside>
@@ -999,23 +1107,29 @@ svg.i {
           <div class="menu" id="menu"><div id="menuList"></div></div>
         </header>
 
-        <section class="summary-card">
-          <div class="sum-top">
-            <div>
-              <div class="sum-label">Total spend</div>
-              <div class="sum-total roll" id="total"></div>
+        <!-- Interactive Metallic Total Spend Card -->
+        <div class="metal-stage">
+          <section class="summary-card" id="metalCard">
+            <span class="metal-grain" aria-hidden="true"></span>
+            <span class="metal-sheen" aria-hidden="true"></span>
+            <span class="metal-sweep" aria-hidden="true"></span>
+            <div class="sum-top">
+              <div>
+                <div class="sum-label">Total spend</div>
+                <div class="sum-total roll" id="total"></div>
+              </div>
+              <span class="sum-meta" id="spendMeta">5 expenses</span>
             </div>
-            <span class="sum-meta" id="spendMeta">5 expenses</span>
-          </div>
-          <div class="sum-divider"></div>
-          <div class="sum-net" id="netRow" data-state="even">
-            <div class="sum-net-left">
-              <span class="net-dot"></span>
-              <span class="sum-net-label" id="netLabel">You are owed</span>
+            <div class="sum-divider"></div>
+            <div class="sum-net" id="netRow" data-state="even">
+              <div class="sum-net-left">
+                <span class="net-dot"></span>
+                <span class="sum-net-label" id="netLabel">You are owed</span>
+              </div>
+              <div class="sum-net-val roll" id="netAmt"></div>
             </div>
-            <div class="sum-net-val roll" id="netAmt"></div>
-          </div>
-        </section>
+          </section>
+        </div>
 
         <!-- Friends Strip -->
         <div class="friends" id="friends">
@@ -1152,6 +1266,38 @@ function iconMeta(title) {
 }
 const svg = (name) => `<svg class="i" viewBox="0 0 24 24">${ICONS[name]}</svg>`;
 
+/* ---------- Interactive Metallic Card Controller ---------- */
+const metalCard = $('#metalCard');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (metalCard && !reducedMotion) {
+  const MAX_TILT = 9;
+  const applyTilt = (clientX, clientY) => {
+    const r = metalCard.getBoundingClientRect();
+    const x = Math.max(0, Math.min(1, (clientX - r.left) / r.width));
+    const y = Math.max(0, Math.min(1, (clientY - r.top) / r.height));
+    const ry = (x - 0.5) * (MAX_TILT * 2);
+    const rx = (0.5 - y) * (MAX_TILT * 1.6);
+    metalCard.classList.add('tilting');
+    metalCard.style.setProperty('--rx', rx.toFixed(2) + 'deg');
+    metalCard.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+    metalCard.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+    metalCard.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+    metalCard.style.setProperty('--glare', '1');
+  };
+  const resetTilt = () => {
+    metalCard.classList.remove('tilting');
+    metalCard.style.setProperty('--rx', '0deg');
+    metalCard.style.setProperty('--ry', '0deg');
+    metalCard.style.setProperty('--glare', '0');
+  };
+
+  metalCard.addEventListener('pointermove', (e) => applyTilt(e.clientX, e.clientY), { passive: true });
+  metalCard.addEventListener('pointerdown', (e) => applyTilt(e.clientX, e.clientY), { passive: true });
+  metalCard.addEventListener('pointerleave', resetTilt, { passive: true });
+  metalCard.addEventListener('pointerup', resetTilt, { passive: true });
+  metalCard.addEventListener('pointercancel', resetTilt, { passive: true });
+}
+
 /* ---------- Data & Math ---------- */
 function equalShares(total, ids) {
   const paise = Math.round(total * 100), n = ids.length, base = Math.floor(paise / n), rem = paise - base * n, out = {};
@@ -1218,11 +1364,11 @@ const nameOf = (id) => (mem(id) ? mem(id).name : '?');
 function avatar(m, size = 32, dark = false) {
   let bg, ink;
   if (dark) {
-    bg = m.you ? '#181A19' : '#3C403E';
+    bg = m.you ? '#131514' : '#353937';
     ink = '#FFFFFF';
   } else {
-    bg = m.you ? '#1F2120' : '#EBF0EE';
-    ink = m.you ? '#FFFFFF' : '#161918';
+    bg = m.you ? '#171918' : '#EBF0EE';
+    ink = m.you ? '#FFFFFF' : '#151817';
   }
   return `<span class="av" style="width:${size}px;height:${size}px;border-radius:50%;display:grid;place-items:center;flex:none;font-weight:700;font-size:${Math.round(size * 0.4)}px;background:${bg};color:${ink}">${esc(m.name.charAt(0).toUpperCase())}</span>`;
 }
@@ -1254,7 +1400,7 @@ function renderHeader() {
   $('#ledgerName').textContent = l.name;
   const shown = l.members.slice(0, 4);
   $('#headAv').innerHTML = shown.map((m) => avatar(m, 30, true)).join('')
-    + (l.members.length > 4 ? `<span class="av" style="width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;background:#3C403E;color:#D2D8D5">+${l.members.length - 4}</span>` : '');
+    + (l.members.length > 4 ? `<span class="av" style="width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;background:#353937;color:#D2D8D5">+${l.members.length - 4}</span>` : '');
   renderMenu();
 }
 function renderMenu() {
