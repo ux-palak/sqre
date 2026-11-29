@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sqre — Split expenses with a sentence</title>
+  <meta name="description" content="A calm, single-screen prototype for group expense splitting.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="stage" id="stage">
+    <!-- Desktop Demo Side Panel -->
+    <aside class="panel">
+      <div>
+        <div class="logo"><span class="logo-mark"><i></i></span>Sqre</div>
+        <p class="tag">Split group expenses with a single sentence. Calm, minimal, single-screen prototype.</p>
+      </div>
+      <div>
+        <div class="eyebrow">Try a flow</div>
+        <div class="flows">
+          <button class="flow" data-flow="3000 dinner paid by me">
+            <span class="n">1</span>
+            <span><b>Missing split</b><small><code>3000 dinner paid by me</code><br>Prompts who’s in inline.</small></span>
+          </button>
+          <button class="flow" data-flow="1200+400 drinks paid by Priya">
+            <span class="n">2</span>
+            <span><b>Inline math + payer</b><small><code>1200+400 drinks paid by Priya</code><br>Tap the green pill to swap payer.</small></span>
+          </button>
+          <button class="flow" data-flow="2400 cab except Aarav">
+            <span class="n">3</span>
+            <span><b>Smart exclusions</b><small><code>2400 cab except Aarav</code><br>Parsed cleanly without asking.</small></span>
+          </button>
+        </div>
+      </div>
+      <ul class="tips">
+        <li>Tap a friend to filter and settle up</li>
+        <li>Tap an expense card to inspect shares</li>
+        <li>Delete and settle include a 5s undo</li>
+        <li>Tap the form icon for manual entry</li>
+      </ul>
+      <button class="reset" id="reset">Reset demo</button>
+    </aside>
+
+    <!-- Mobile App Viewport -->
+    <main class="phone" id="phone">
+      <div class="status">
+        <span>9:41</span>
+        <span class="ic">
+          <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+          <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor"/><rect x="23" y="4" width="1.5" height="4" rx=".75" fill="currentColor" opacity=".4"/></svg>
+        </span>
+      </div>
+
+      <div class="screen intro" id="screen">
+        <!-- Header & Ledger Switcher -->
+        <header class="head" id="head">
+          <button class="pill-btn" id="ledgerBtn" aria-haspopup="true">
+            <span class="dot"></span>
+            <span id="ledgerName">Goa Trip</span>
+            <svg class="i chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="stack" id="headAv"></div>
+          <div class="menu" id="menu"><div id="menuList"></div></div>
+        </header>
+
+        <!-- Editorial Summary Card -->
+        <section class="summary-card">
+          <div class="sum-top">
+            <div>
+              <div class="sum-label">Total spend</div>
+              <div class="sum-total roll" id="total"></div>
+            </div>
+            <span class="sum-meta" id="spendMeta">5 expenses</span>
+          </div>
+          <div class="sum-divider"></div>
+          <div class="sum-net" id="netRow" data-state="even">
+            <div class="sum-net-left">
+              <span class="net-dot"></span>
+              <span class="sum-net-label" id="netLabel">You are owed</span>
+            </div>
+            <div class="sum-net-val roll" id="netAmt"></div>
+          </div>
+        </section>
+
+        <!-- Friends Strip -->
+        <div class="friends" id="friends">
+          <div class="fchip add" id="addChip">
+            <button class="add-btn" id="addOpen" type="button"><span class="plus">+</span>Add friend</button>
+            <form class="add-form" id="addForm" autocomplete="off">
+              <input id="addInput" maxlength="14" placeholder="Name" aria-label="Friend name">
+              <button class="ok" type="submit" aria-label="Add friend">
+                <svg class="i" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Inline Settle Bar -->
+        <div class="settle fold" id="settle">
+          <div class="fold-in">
+            <div>
+              <span class="s-txt" id="settleTxt"></span>
+              <button class="s-btn" id="settleBtn">Settle up</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Expense Feed -->
+        <div class="feed-head" id="feedHead">
+          <h2>Expenses</h2>
+          <span class="count" id="feedCount">0</span>
+          <button class="clear" id="feedClear">
+            <span id="feedClearTxt"></span>
+            <svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <div id="feed"></div>
+      </div>
+
+      <!-- Sticky Adaptive Entry Bar -->
+      <div class="dock" id="dock">
+        <div class="fold" id="toast">
+          <div class="fold-in">
+            <div class="toast-in">
+              <span id="toastMsg"></span>
+              <button id="toastUndo">Undo</button>
+              <i class="drain"></i>
+            </div>
+          </div>
+        </div>
+        <div class="fold" id="split">
+          <div class="fold-in">
+            <div class="split-in" id="splitIn"></div>
+          </div>
+        </div>
+        <div class="fold" id="tokens">
+          <div class="fold-in">
+            <div class="tokens-in">
+              <button class="tk tk-amt" data-k="amt"></button>
+              <button class="tk tk-title" data-k="title"></button>
+              <button class="tk tk-payer" data-k="payer"></button>
+              <button class="tk tk-split" data-k="split"></button>
+            </div>
+          </div>
+        </div>
+        <form class="bar" id="bar" autocomplete="off">
+          <span class="lead-ic" aria-hidden="true">
+            <svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+          <input id="q" placeholder="Add expense… e.g. 3000 dinner paid by me" aria-label="Describe an expense" enterkeyhint="send">
+          <button class="round soft" id="formBtn" type="button" aria-label="Open manual form">
+            <svg class="i" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="3"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>
+          </button>
+          <button class="round go" id="sendBtn" type="submit" aria-label="Add expense">
+            <svg class="i" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+          </button>
+        </form>
+      </div>
+
+      <!-- Manual Form Sheet -->
+      <div class="sheet-wrap" id="sheetWrap" aria-hidden="true">
+        <div class="backdrop" id="backdrop"></div>
+        <section class="sheet" role="dialog" aria-label="New expense">
+          <div class="grab"></div>
+          <h2>New expense</h2>
+          <div id="sheetBody"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script defer src="js/data.js"></script>
+  <script defer src="js/parser.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
