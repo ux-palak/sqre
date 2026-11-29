@@ -2,44 +2,64 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Sqre — Split expenses with a sentence</title>
 <meta name="description" content="A calm, single-screen prototype for group expense splitting.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%23161918'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%234AC29A'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%231E201F'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2347B891'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================================
-   Sqre — Calm Editorial Minimal UI (Inspired by 1st Reference)
+   Sqre — Two-Tone Dark Hero + Crisp Light Feed
    ========================================================================== */
 
 :root {
-  /* Surfaces */
-  --stage: #EEF3F1;
-  --canvas: #F7FAF9;
+  /* Stage & Light Feed Surfaces */
+  --stage: #E9ECEA;
+  --canvas: #F8F9F8;
   --surface: #FFFFFF;
-  --soft: #F0F5F3;
+  --soft: #F1F4F2;
   --line: rgba(22, 25, 24, 0.07);
   --line-strong: rgba(22, 25, 24, 0.14);
 
-  /* Ink */
+  /* Dark Hero Surfaces */
+  --hero-bg: #1F2120;
+  --hero-card: #292B2A;
+  --hero-chip: #2D302E;
+  --hero-pill: #1A1C1B;
+  --hero-line: rgba(255, 255, 255, 0.08);
+  --hero-line-strong: rgba(255, 255, 255, 0.18);
+  --hero-ink: #FFFFFF;
+  --hero-ink-2: #A6AEAA;
+  --hero-ink-3: #767E7A;
+
+  /* Light Ink */
   --ink: #161918;
   --ink-2: #636E6A;
   --ink-3: #939F9B;
 
-  /* Restrained Semantic Accents */
-  --mint: #268F6B;
+  /* Semantic Accents (Tuned for both Dark Hero & Light Feed) */
+  --mint: #248F69;
+  --mint-bright: #43C596;
   --mint-bg: #ECF7F3;
-  --mint-border: rgba(38, 143, 107, 0.3);
+  --mint-border: rgba(36, 143, 105, 0.3);
 
-  --clay: #C2543E;
+  --clay: #C84E36;
+  --clay-bright: #EE6044;
   --clay-bg: #FDF2EF;
-  --clay-border: rgba(194, 84, 62, 0.3);
+  --clay-border: rgba(200, 78, 54, 0.3);
 
   --sky: #337CA0;
   --sky-bg: #EFF7FB;
   --sky-border: rgba(51, 124, 160, 0.3);
+
+  /* Soft Pastel Icon Tints (Light Feed) */
+  --ic-amber-bg: #FDF5E8; --ic-amber-ink: #C58A36;
+  --ic-lav-bg: #F2F0FC;   --ic-lav-ink: #6B5CC8;
+  --ic-rose-bg: #FDF0F0;  --ic-rose-ink: #D45B5B;
+  --ic-sage-bg: #EEF6F1;  --ic-sage-ink: #4E8A6A;
+  --ic-slate-bg: #F1F3F5; --ic-slate-ink: #5A6570;
 
   /* Typography */
   --serif: "Newsreader", Georgia, serif;
@@ -48,8 +68,8 @@
   /* Elevation */
   --shadow-xs: 0 1px 2px rgba(22, 25, 24, 0.03);
   --shadow-card: 0 6px 20px -8px rgba(22, 25, 24, 0.07), 0 1px 2px rgba(22, 25, 24, 0.03);
-  --shadow-float: 0 16px 36px -12px rgba(22, 25, 24, 0.14), 0 4px 10px -2px rgba(22, 25, 24, 0.04);
-  --shadow-phone: 0 0 0 10px #161918, 0 0 0 11.5px rgba(255, 255, 255, 0.65), 0 40px 80px -28px rgba(22, 25, 24, 0.24);
+  --shadow-float: 0 16px 36px -12px rgba(22, 25, 24, 0.16), 0 4px 10px -2px rgba(22, 25, 24, 0.05);
+  --shadow-phone: 0 0 0 10px #141514, 0 0 0 11.5px rgba(255, 255, 255, 0.55), 0 40px 80px -28px rgba(22, 25, 24, 0.28);
 
   /* Motion */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -58,7 +78,13 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; }
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+}
 body {
   min-height: 100dvh;
   display: grid;
@@ -69,7 +95,7 @@ body {
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
   background-color: var(--stage);
-  background-image: linear-gradient(155deg, #E8F4F0 0%, #F3F6F5 55%, #EBF2F6 100%);
+  background-image: linear-gradient(155deg, #E4EAE7 0%, #EFF2F0 55%, #E7ECEF 100%);
 }
 button {
   font: inherit;
@@ -77,13 +103,14 @@ button {
   background: none;
   border: 0;
   cursor: pointer;
+  touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   transition: transform 0.18s var(--ease), background 0.18s, border-color 0.18s, color 0.18s, box-shadow 0.2s var(--ease);
 }
 button:active:not(:disabled) { transform: scale(0.97); }
 button:disabled { cursor: not-allowed; }
 input { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--mint-bright); outline-offset: 2px; }
 svg.i {
   width: 1.15em;
   height: 1.15em;
@@ -103,11 +130,11 @@ svg.i {
   width: 30px;
   height: 30px;
   border-radius: 9px;
-  background: var(--ink);
+  background: var(--hero-bg);
   display: grid;
   place-items: center;
 }
-.logo-mark i { width: 10px; height: 10px; border-radius: 50%; background: #52C69E; display: block; }
+.logo-mark i { width: 10px; height: 10px; border-radius: 50%; background: var(--mint-bright); display: block; }
 .panel p.tag { margin-top: 6px; font-size: 14px; line-height: 1.55; color: var(--ink-2); }
 .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 10px; }
 .flows { display: grid; gap: 8px; }
@@ -119,7 +146,7 @@ svg.i {
   padding: 13px 14px;
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.8);
   backdrop-filter: blur(8px);
   text-align: left;
 }
@@ -149,11 +176,11 @@ svg.i {
   padding: 8px 16px;
   border: 1px solid var(--line-strong);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.85);
 }
 .reset:hover { background: var(--surface); border-color: var(--ink); }
 
-/* ---------- Phone Viewport (Serene Mint-Sky Atmospheric Wash) ---------- */
+/* ---------- Phone Viewport ---------- */
 .phone {
   position: relative;
   flex: none;
@@ -161,10 +188,7 @@ svg.i {
   height: 844px;
   overflow: hidden;
   border-radius: 46px;
-  background-color: var(--canvas);
-  background-image:
-    radial-gradient(320px 240px at 85% 4%, rgba(138, 212, 245, 0.24) 0%, transparent 72%),
-    radial-gradient(300px 260px at 14% 6%, rgba(82, 198, 158, 0.22) 0%, transparent 72%);
+  background: var(--canvas);
   isolation: isolate;
   box-shadow: var(--shadow-phone);
 }
@@ -176,9 +200,10 @@ svg.i {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 30px 0;
+  padding: 8px 28px 0;
   font-size: 14px;
   font-weight: 600;
+  color: var(--hero-ink);
   pointer-events: none;
 }
 .status .ic { display: flex; gap: 6px; align-items: center; }
@@ -187,28 +212,39 @@ svg.i {
   inset: 0;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 52px 18px 280px;
+  padding: 0 0 240px;
   scrollbar-width: none;
-  overscroll-behavior: contain;
+  overscroll-behavior-y: contain;
+  overscroll-behavior-x: none;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
 }
 .screen::-webkit-scrollbar { display: none; }
-.intro > * { animation: rise 0.48s var(--ease) both; }
-.intro > *:nth-child(1) { animation-delay: 0ms; }
-.intro > *:nth-child(2) { animation-delay: 50ms; }
-.intro > *:nth-child(3) { animation-delay: 100ms; }
-.intro > *:nth-child(4) { animation-delay: 150ms; }
-.intro > *:nth-child(5) { animation-delay: 195ms; }
-.intro > *:nth-child(6) { animation-delay: 240ms; }
+
+/* ---------- Dark Top Hero Section ---------- */
+.hero {
+  background: var(--hero-bg);
+  color: var(--hero-ink);
+  padding: 52px 18px 20px;
+  border-radius: 0 0 30px 30px;
+  box-shadow: 0 10px 30px -12px rgba(20, 22, 21, 0.35);
+}
+.intro .hero > *, .intro .feed-wrap > * { animation: rise 0.45s var(--ease) both; }
+.intro .hero > *:nth-child(1) { animation-delay: 0ms; }
+.intro .hero > *:nth-child(2) { animation-delay: 50ms; }
+.intro .hero > *:nth-child(3) { animation-delay: 100ms; }
+.intro .feed-wrap > *:nth-child(1) { animation-delay: 140ms; }
+.intro .feed-wrap > *:nth-child(2) { animation-delay: 180ms; }
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
 
-/* ---------- Header & Ledger Switcher ---------- */
+/* ---------- Header & Ledger Switcher (Dark Theme) ---------- */
 .head {
   position: relative;
   z-index: 7;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 4px 2px 18px;
+  padding: 2px 0 18px;
 }
 .pill-btn {
   display: inline-flex;
@@ -216,39 +252,38 @@ svg.i {
   gap: 8px;
   padding: 8px 14px 8px 12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(10px);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-xs);
+  background: var(--hero-chip);
+  border: 1px solid var(--hero-line-strong);
+  color: var(--hero-ink);
   font-size: 14.5px;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
-.pill-btn:hover { background: var(--surface); border-color: var(--line-strong); }
+.pill-btn:hover { background: #363937; }
 .pill-btn .dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #47B891;
+  background: var(--mint-bright);
 }
-.pill-btn .chev { color: var(--ink-2); transition: transform 0.24s var(--ease); }
+.pill-btn .chev { color: var(--hero-ink-2); transition: transform 0.24s var(--ease); }
 .head.menu-open .chev { transform: rotate(180deg); }
 .stack { display: flex; }
-.stack .av { margin-left: -7px; box-shadow: 0 0 0 2px #ECF6F3; }
-.stack .av:first-child { margin-left: 0; }
+.stack .av { margin-left: -7px; box-shadow: 0 0 0 2px var(--hero-bg); }
+.stack .av:first-child { margin-left: 0; box-shadow: 0 0 0 2px var(--hero-ink); z-index: 1; }
 
 .menu {
   position: absolute;
-  z-index: 8;
-  top: 52px;
-  left: 2px;
-  width: 242px;
+  z-index: 9;
+  top: 50px;
+  left: 0;
+  width: 244px;
   padding: 6px;
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(14px);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-float);
+  background: #2B2D2C;
+  border: 1px solid var(--hero-line-strong);
+  color: var(--hero-ink);
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.5);
   transform-origin: 20px -6px;
   opacity: 0;
   transform: scale(0.95) translateY(-4px);
@@ -266,23 +301,28 @@ svg.i {
   text-align: left;
   font-size: 14px;
   font-weight: 500;
+  color: var(--hero-ink);
 }
-.m-item:hover { background: var(--soft); }
+.m-item:hover { background: rgba(255, 255, 255, 0.08); }
 .m-item.on { font-weight: 600; }
-.m-item .m-sub { margin-left: auto; font-size: 12px; color: var(--ink-3); }
-.m-item .i { color: var(--mint); }
-.m-item.new { color: var(--mint); font-weight: 600; }
+.m-item .m-sub { margin-left: auto; font-size: 12px; color: var(--hero-ink-2); }
+.m-item .i { color: var(--mint-bright); }
+.m-item.new { color: var(--mint-bright); font-weight: 600; }
 .m-new { display: flex; gap: 8px; padding: 4px; }
-.m-new input { flex: 1; min-width: 0; padding: 8px 10px; border: 1.5px solid var(--ink); border-radius: 10px; outline: 0; font-size: 14px; font-weight: 500; }
-.m-new button { width: 36px; border-radius: 10px; background: var(--ink); color: #fff; display: grid; place-items: center; }
+.m-new input {
+  flex: 1; min-width: 0; padding: 8px 10px;
+  border: 1.5px solid var(--hero-line-strong); border-radius: 10px;
+  background: var(--hero-bg); color: var(--hero-ink);
+  outline: 0; font-size: 16px; font-weight: 500;
+}
+.m-new button { width: 38px; border-radius: 10px; background: var(--mint-bright); color: var(--hero-bg); display: grid; place-items: center; }
 
-/* ---------- Calm Editorial Summary Card ---------- */
+/* ---------- Dark Summary Card ---------- */
 .summary-card {
-  border-radius: 24px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-card);
-  padding: 22px 20px 18px;
+  border-radius: 22px;
+  background: var(--hero-card);
+  border: 1px solid var(--hero-line);
+  padding: 20px 18px 16px;
   display: grid;
   gap: 16px;
 }
@@ -295,7 +335,7 @@ svg.i {
 .sum-label {
   font-size: 12.5px;
   font-weight: 500;
-  color: var(--ink-2);
+  color: var(--hero-ink-2);
 }
 .sum-total {
   font-family: var(--serif);
@@ -304,20 +344,21 @@ svg.i {
   letter-spacing: -0.025em;
   line-height: 1.05;
   margin-top: 4px;
-  color: var(--ink);
+  color: var(--hero-ink);
 }
 .sum-meta {
   padding: 5px 11px;
   border-radius: 999px;
-  background: var(--soft);
+  background: var(--hero-pill);
+  border: 1px solid var(--hero-line);
   font-size: 11.5px;
   font-weight: 600;
-  color: var(--ink-2);
+  color: var(--hero-ink-2);
   white-space: nowrap;
 }
 .sum-divider {
   height: 1px;
-  background: var(--line);
+  background: var(--hero-line);
 }
 .sum-net {
   display: flex;
@@ -334,31 +375,33 @@ svg.i {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--ink-3);
+  background: var(--hero-ink-3);
 }
-.sum-net[data-state="owed"] .net-dot { background: var(--mint); }
-.sum-net[data-state="owe"] .net-dot { background: var(--clay); }
+.sum-net[data-state="owed"] .net-dot { background: var(--mint-bright); }
+.sum-net[data-state="owe"] .net-dot { background: var(--clay-bright); }
 .sum-net-label {
   font-size: 13.5px;
   font-weight: 500;
-  color: var(--ink-2);
+  color: #D2D8D5;
 }
 .sum-net-val {
   font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: var(--ink-2);
+  color: var(--hero-ink-2);
 }
-.sum-net[data-state="owed"] .sum-net-val { color: var(--mint); }
-.sum-net[data-state="owe"] .sum-net-val { color: var(--clay); }
+.sum-net[data-state="owed"] .sum-net-val { color: var(--mint-bright); }
+.sum-net[data-state="owe"] .sum-net-val { color: var(--clay-bright); }
 
-/* ---------- Friends Strip ---------- */
+/* ---------- Dark Friends Strip ---------- */
 .friends {
   display: flex;
   gap: 8px;
   margin: 16px -18px 0;
-  padding: 4px 18px 8px;
+  padding: 4px 18px 4px;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
   scrollbar-width: none;
 }
 .friends::-webkit-scrollbar { display: none; }
@@ -369,45 +412,44 @@ svg.i {
   gap: 9px;
   padding: 6px 14px 6px 6px;
   border-radius: 999px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-xs);
+  background: var(--hero-chip);
+  border: 1px solid var(--hero-line);
+  color: var(--hero-ink);
 }
-.fchip:hover { border-color: var(--line-strong); transform: translateY(-1px); }
-.fchip.sel { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.fchip:hover { background: #343735; }
+.fchip.sel { border-color: var(--hero-ink); box-shadow: 0 0 0 1px var(--hero-ink); background: #363937; }
 .fchip.pop { animation: pop 0.4s var(--spring); }
 .fchip.flash { animation: flash 0.8s var(--ease); }
 @keyframes pop { from { transform: scale(0.78); opacity: 0; } }
-@keyframes flash { 30% { box-shadow: 0 0 0 4px var(--mint-bg); } }
+@keyframes flash { 30% { box-shadow: 0 0 0 4px rgba(67, 197, 150, 0.3); } }
 .fi { display: grid; text-align: left; gap: 1px; }
-.fi b { font-size: 13px; font-weight: 600; line-height: 1.2; }
+.fi b { font-size: 13px; font-weight: 600; line-height: 1.2; color: var(--hero-ink); }
 .stand { font-size: 11.5px; font-weight: 600; line-height: 1.2; }
-.stand.pos { color: var(--mint); }
-.stand.neg { color: var(--clay); }
-.stand.zero { color: var(--ink-3); font-weight: 500; }
+.stand.pos { color: var(--mint-bright); }
+.stand.neg { color: var(--clay-bright); }
+.stand.zero { color: var(--hero-ink-2); font-weight: 500; }
 
 .fchip.add {
   position: relative;
   padding: 0;
   overflow: hidden;
-  width: 116px;
+  width: 118px;
   height: 46px;
-  border: 1px dashed var(--line-strong);
-  background: rgba(255, 255, 255, 0.5);
-  box-shadow: none;
+  border: 1px dashed var(--hero-line-strong);
+  background: transparent;
   transition: width 0.3s var(--ease), border-color 0.18s, background 0.18s;
 }
-.fchip.add:hover { border-color: var(--ink); background: var(--surface); }
+.fchip.add:hover { border-color: var(--hero-ink); background: var(--hero-chip); }
 .add-btn {
   display: flex;
   align-items: center;
   gap: 8px;
-  width: 116px;
+  width: 118px;
   height: 100%;
   padding: 0 13px;
   font-size: 12.5px;
   font-weight: 600;
-  color: var(--ink-2);
+  color: var(--hero-ink-2);
   white-space: nowrap;
   transition: opacity 0.18s;
 }
@@ -417,8 +459,8 @@ svg.i {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: var(--soft);
-  color: var(--ink);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--hero-ink);
   font-size: 15px;
   line-height: 1;
 }
@@ -433,9 +475,10 @@ svg.i {
   pointer-events: none;
   transition: opacity 0.18s;
 }
-.add-form input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 13.5px; font-weight: 500; }
-.add-form .ok { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: #fff; }
-.fchip.add.editing { width: 184px; border-style: solid; border-color: var(--ink); background: var(--surface); }
+.add-form input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 16px; font-weight: 500; color: var(--hero-ink); }
+.add-form input::placeholder { color: var(--hero-ink-3); }
+.add-form .ok { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--mint-bright); color: var(--hero-bg); }
+.fchip.add.editing { width: 192px; border-style: solid; border-color: var(--hero-ink); background: var(--hero-chip); }
 .fchip.add.editing .add-btn { opacity: 0; pointer-events: none; }
 .fchip.add.editing .add-form { opacity: 1; pointer-events: auto; }
 .fchip.add.shake { animation: shake 0.35s; }
@@ -454,39 +497,42 @@ svg.i {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-top: 8px;
+  margin-top: 12px;
   padding: 10px 10px 10px 16px;
   border-radius: 16px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-xs);
+  background: var(--hero-card);
+  border: 1px solid var(--hero-line-strong);
 }
-.settle .s-txt { font-size: 13px; font-weight: 500; flex: 1; color: var(--ink); }
+.settle .s-txt { font-size: 13px; font-weight: 500; flex: 1; color: var(--hero-ink); }
 .settle .s-txt b { font-weight: 700; }
 .settle .s-btn {
   padding: 8px 16px;
   border-radius: 999px;
-  background: var(--ink);
-  color: #FFFFFF;
+  background: var(--hero-ink);
+  color: var(--hero-bg);
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
-/* ---------- Expense Feed (Pure White Calm Cards) ---------- */
+/* ---------- Light Feed Area ---------- */
+.feed-wrap {
+  padding: 20px 18px 0;
+}
 .feed-head {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 20px 2px 12px;
+  margin: 0 2px 14px;
 }
 .feed-head h2 {
   font-family: var(--serif);
-  font-size: 20px;
+  font-size: 21px;
   font-weight: 500;
   letter-spacing: -0.015em;
+  color: var(--ink);
 }
 .count {
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--ink-3);
 }
@@ -509,7 +555,7 @@ svg.i {
   grid-template-rows: 1fr;
   transition: grid-template-rows 0.28s var(--ease), opacity 0.22s var(--ease), transform 0.28s var(--ease);
 }
-.slot > .in { min-height: 0; overflow: hidden; padding-bottom: 9px; }
+.slot > .in { min-height: 0; overflow: hidden; padding-bottom: 10px; }
 .slot.leaving { grid-template-rows: 0fr; opacity: 0; transform: translateX(-18px); }
 .slot.stagger { animation: rise 0.4s var(--ease) both; animation-delay: calc(var(--d, 0) * 1ms); }
 .slot.fresh { animation: drop 0.48s var(--spring) both; }
@@ -530,29 +576,27 @@ svg.i {
 .card:hover, .card.open { border-color: var(--line-strong); box-shadow: var(--shadow-card); }
 .c-head {
   display: grid;
-  grid-template-columns: 40px 1fr auto 16px;
+  grid-template-columns: 42px 1fr auto 16px;
   grid-template-areas: "ico main amt chev";
   gap: 12px;
   align-items: center;
   width: 100%;
-  padding: 14px;
+  padding: 15px 14px;
   text-align: left;
 }
 .card .ico {
   grid-area: ico;
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   border-radius: 13px;
-  background: var(--soft);
-  color: var(--ink);
   font-size: 18px;
 }
 .c-main { grid-area: main; min-width: 0; }
-.c-main b { display: block; font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.c-main small { display: block; margin-top: 2px; font-size: 12px; font-weight: 500; color: var(--ink-2); }
-.c-amt { grid-area: amt; font-size: 15px; font-weight: 700; letter-spacing: -0.015em; }
+.c-main b { display: block; font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.c-main small { display: block; margin-top: 2px; font-size: 12px; font-weight: 500; color: var(--ink-2); line-height: 1.35; }
+.c-amt { grid-area: amt; font-size: 15px; font-weight: 700; letter-spacing: -0.015em; color: var(--ink); }
 .c-chev { grid-area: chev; color: var(--ink-3); transition: transform 0.24s var(--ease), color 0.2s; }
 .card.open .c-chev { transform: rotate(180deg); color: var(--ink); }
 
@@ -588,20 +632,34 @@ svg.i {
   font-size: 10.5px;
   font-weight: 600;
 }
-.c-actions { display: flex; justify-content: flex-end; padding: 6px 14px 14px; }
-.del {
+.c-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 8px 14px 14px;
+}
+.act-btn {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 6px 12px;
+  padding: 7px 13px;
   border-radius: 999px;
-  border: 1px solid var(--clay-border);
-  background: var(--clay-bg);
-  color: var(--clay);
   font-size: 12px;
   font-weight: 600;
 }
-.del:hover { background: #FAE5DF; }
+.act-btn.edit {
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+}
+.act-btn.edit:hover { background: var(--soft); }
+.act-btn.del {
+  border: 1px solid var(--clay-border);
+  background: var(--clay-bg);
+  color: var(--clay);
+}
+.act-btn.del:hover { background: #FAE5DF; }
+
 .empty {
   display: grid;
   justify-items: center;
@@ -615,16 +673,16 @@ svg.i {
 .empty b { font-size: 14.5px; font-weight: 600; }
 .empty span { font-size: 12.5px; color: var(--ink-2); }
 
-/* ---------- Sticky Adaptive Entry Bar (Zero AI Sparkle Slop) ---------- */
+/* ---------- Sticky Adaptive Entry Bar ---------- */
 .dock {
   position: absolute;
   z-index: 4;
   left: 0; right: 0; bottom: 0;
-  padding: 26px 14px 18px;
+  padding: 22px 14px calc(16px + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
   gap: 8px;
-  background: linear-gradient(to top, var(--canvas) 78%, rgba(247, 250, 249, 0));
+  background: linear-gradient(to top, var(--canvas) 78%, rgba(248, 249, 248, 0));
 }
 .toast-in {
   position: relative;
@@ -634,7 +692,7 @@ svg.i {
   overflow: hidden;
   padding: 12px 14px 14px 16px;
   border-radius: 16px;
-  background: var(--ink);
+  background: var(--hero-bg);
   color: #FFFFFF;
   font-size: 13px;
   font-weight: 500;
@@ -643,12 +701,12 @@ svg.i {
 .toast-in span { flex: 1; min-width: 0; }
 .toast-in button { padding: 5px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); font-size: 12.5px; font-weight: 600; }
 .toast-in button:hover { background: rgba(255, 255, 255, 0.25); }
-.drain { position: absolute; left: 0; bottom: 0; width: 100%; height: 2.5px; background: #52C69E; transform-origin: left; }
+.drain { position: absolute; left: 0; bottom: 0; width: 100%; height: 2.5px; background: var(--mint-bright); transform-origin: left; }
 
 .split-in {
   padding: 14px;
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.96);
+  background: rgba(255, 255, 255, 0.97);
   backdrop-filter: blur(14px);
   border: 1px solid var(--line);
   box-shadow: var(--shadow-float);
@@ -669,7 +727,7 @@ svg.i {
 }
 .pill-b:hover { border-color: var(--ink); background: var(--surface); }
 .pill-b em { font-style: normal; font-weight: 500; color: var(--ink-2); }
-.pill-b.dark { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
+.pill-b.dark { background: var(--hero-bg); border-color: var(--hero-bg); color: #FFFFFF; }
 
 .av-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .avb {
@@ -693,7 +751,7 @@ svg.i {
 .s-sum { flex: 1; font-size: 13px; font-weight: 500; color: var(--ink-2); }
 .s-sum b { color: var(--ink); font-weight: 700; }
 
-/* Live Tokens (1.5px Colored Borders, Clean Minimal Tint) */
+/* Live Tokens (1.5px Colored Borders) */
 .tokens-in { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px; }
 .tk {
   display: inline-flex;
@@ -745,16 +803,17 @@ svg.i {
 .bar:focus-within .lead-ic { color: var(--ink); }
 .bar.thinking .lead-ic { animation: spin 0.9s linear infinite; color: var(--mint); }
 @keyframes spin { to { transform: rotate(360deg); } }
-.bar input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 14px; font-weight: 500; padding: 10px 4px; }
-.bar input::placeholder { color: var(--ink-3); }
+/* 16px prevents iOS Safari auto-zoom on focus */
+.bar input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 16px; font-weight: 500; padding: 9px 4px; }
+.bar input::placeholder { color: var(--ink-3); font-size: 14px; }
 .round { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; font-size: 18px; }
 .round.soft { background: var(--soft); color: var(--ink); }
-.round.soft:hover { background: #E3ECE8; }
+.round.soft:hover { background: #E3E8E6; }
 .round.go {
   width: 0;
   opacity: 0;
   margin-left: -6px;
-  background: var(--ink);
+  background: var(--hero-bg);
   color: #FFFFFF;
   overflow: hidden;
   transform: scale(0.6);
@@ -762,17 +821,18 @@ svg.i {
 }
 .bar.ready .round.go { width: 40px; opacity: 1; margin-left: 0; transform: none; }
 
-/* ---------- Manual Form Sheet ---------- */
-.sheet-wrap { position: absolute; inset: 0; z-index: 10; pointer-events: none; }
+/* ---------- Manual Add / Edit Form Sheet ---------- */
+.sheet-wrap { position: absolute; inset: 0; z-index: 12; pointer-events: none; }
 .sheet-wrap.open { pointer-events: auto; }
-.backdrop { position: absolute; inset: 0; background: rgba(22, 25, 24, 0.36); backdrop-filter: blur(3px); opacity: 0; transition: opacity 0.24s var(--ease); }
+.backdrop { position: absolute; inset: 0; background: rgba(20, 22, 21, 0.45); backdrop-filter: blur(3px); opacity: 0; transition: opacity 0.24s var(--ease); }
 .sheet-wrap.open .backdrop { opacity: 1; }
 .sheet {
   position: absolute;
   left: 0; right: 0; bottom: 0;
   max-height: 90%;
   overflow-y: auto;
-  padding: 10px 20px 24px;
+  overscroll-behavior: contain;
+  padding: 10px 20px calc(24px + env(safe-area-inset-bottom, 0px));
   border-radius: 28px 28px 0 0;
   background: var(--canvas);
   transform: translateY(104%);
@@ -782,10 +842,22 @@ svg.i {
 .sheet::-webkit-scrollbar { display: none; }
 .sheet-wrap.open .sheet { transform: none; }
 .grab { width: 38px; height: 4px; border-radius: 2px; background: var(--line-strong); margin: 0 auto 14px; }
-.sheet h2 { font-family: var(--serif); font-size: 24px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 16px; }
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.sheet h2 { font-family: var(--serif); font-size: 24px; font-weight: 500; letter-spacing: -0.02em; }
+.sheet-close {
+  width: 32px; height: 32px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--soft); color: var(--ink-2);
+}
+.sheet-close:hover { color: var(--ink); background: #E3E8E6; }
 .f { display: grid; gap: 8px; margin-bottom: 16px; }
 .f > span.l { font-size: 12px; font-weight: 600; color: var(--ink-2); }
-.f input.t { padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--surface); outline: 0; font-size: 15px; font-weight: 500; }
+.f input.t { padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--surface); outline: 0; font-size: 16px; font-weight: 500; }
 .f input.t:focus, .amt-in:focus-within { border-color: var(--ink); }
 .amt-in { display: flex; align-items: center; gap: 6px; padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--surface); }
 .amt-in b { font-size: 22px; font-weight: 600; color: var(--ink-3); }
@@ -822,7 +894,7 @@ svg.i {
 .chk-row.on { border-color: var(--ink); }
 .chk-row.on .box { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
 .chk-row .ci { margin-left: auto; display: flex; align-items: center; gap: 4px; padding: 6px 10px; border-radius: 10px; background: var(--soft); border: 1px solid var(--line); }
-.chk-row .ci input { width: 70px; border: 0; outline: 0; background: transparent; text-align: right; font-weight: 700; font-size: 14px; }
+.chk-row .ci input { width: 74px; border: 0; outline: 0; background: transparent; text-align: right; font-weight: 700; font-size: 16px; }
 .sh-sum { min-height: 20px; margin-bottom: 12px; font-size: 13px; font-weight: 500; color: var(--ink-2); }
 .sh-sum.err { color: var(--clay); }
 .sh-sum b { color: var(--ink); font-weight: 700; }
@@ -830,7 +902,7 @@ svg.i {
   width: 100%;
   padding: 15px;
   border-radius: 999px;
-  background: var(--ink);
+  background: var(--hero-bg);
   color: #FFFFFF;
   font-size: 15px;
   font-weight: 600;
@@ -844,14 +916,26 @@ svg.i {
 .roll .st span { display: block; height: 1.15em; }
 .roll .c { display: inline-block; height: 1.15em; white-space: pre; }
 
-/* ---------- Responsive & Reduced Motion ---------- */
+/* ---------- Responsive Mobile Lock (No Sliding, No Auto-Zoom) ---------- */
 @media (max-width: 880px) { .panel { display: none; } }
 @media (max-width: 520px) {
-  body { padding: 0; place-items: stretch; background: var(--canvas); }
-  .stage { zoom: 1; display: block; }
-  .phone { width: 100vw; height: 100dvh; border-radius: 0; box-shadow: none; }
+  body {
+    padding: 0;
+    display: block;
+    background: var(--hero-bg);
+    overflow: hidden;
+  }
+  .stage { zoom: 1 !important; display: block; width: 100%; height: 100dvh; }
+  .phone {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    border-radius: 0;
+    box-shadow: none;
+  }
   .status { display: none; }
-  .screen { padding-top: 14px; }
+  .hero { padding-top: calc(16px + env(safe-area-inset-top, 0px)); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0ms !important; }
@@ -885,8 +969,8 @@ svg.i {
     </div>
     <ul class="tips">
       <li>Tap a friend to filter and settle up</li>
-      <li>Tap an expense card to inspect shares</li>
-      <li>Delete and settle include a 5s undo</li>
+      <li>Tap an expense card to inspect, edit, or delete</li>
+      <li>Edit, delete, and settle include a 5s undo</li>
       <li>Tap the form icon for manual entry</li>
     </ul>
     <button class="reset" id="reset">Reset demo</button>
@@ -903,69 +987,72 @@ svg.i {
     </div>
 
     <div class="screen intro" id="screen">
-      <!-- Header & Ledger Switcher -->
-      <header class="head" id="head">
-        <button class="pill-btn" id="ledgerBtn" aria-haspopup="true">
-          <span class="dot"></span>
-          <span id="ledgerName">Goa Trip</span>
-          <svg class="i chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
-        <div class="stack" id="headAv"></div>
-        <div class="menu" id="menu"><div id="menuList"></div></div>
-      </header>
+      <!-- Dark Top Hero -->
+      <div class="hero">
+        <header class="head" id="head">
+          <button class="pill-btn" id="ledgerBtn" aria-haspopup="true">
+            <span class="dot"></span>
+            <span id="ledgerName">Goa Trip</span>
+            <svg class="i chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="stack" id="headAv"></div>
+          <div class="menu" id="menu"><div id="menuList"></div></div>
+        </header>
 
-      <!-- Editorial Summary Card -->
-      <section class="summary-card">
-        <div class="sum-top">
-          <div>
-            <div class="sum-label">Total spend</div>
-            <div class="sum-total roll" id="total"></div>
+        <section class="summary-card">
+          <div class="sum-top">
+            <div>
+              <div class="sum-label">Total spend</div>
+              <div class="sum-total roll" id="total"></div>
+            </div>
+            <span class="sum-meta" id="spendMeta">5 expenses</span>
           </div>
-          <span class="sum-meta" id="spendMeta">5 expenses</span>
-        </div>
-        <div class="sum-divider"></div>
-        <div class="sum-net" id="netRow" data-state="even">
-          <div class="sum-net-left">
-            <span class="net-dot"></span>
-            <span class="sum-net-label" id="netLabel">You are owed</span>
+          <div class="sum-divider"></div>
+          <div class="sum-net" id="netRow" data-state="even">
+            <div class="sum-net-left">
+              <span class="net-dot"></span>
+              <span class="sum-net-label" id="netLabel">You are owed</span>
+            </div>
+            <div class="sum-net-val roll" id="netAmt"></div>
           </div>
-          <div class="sum-net-val roll" id="netAmt"></div>
-        </div>
-      </section>
+        </section>
 
-      <!-- Friends Strip -->
-      <div class="friends" id="friends">
-        <div class="fchip add" id="addChip">
-          <button class="add-btn" id="addOpen" type="button"><span class="plus">+</span>Add friend</button>
-          <form class="add-form" id="addForm" autocomplete="off">
-            <input id="addInput" maxlength="14" placeholder="Name" aria-label="Friend name">
-            <button class="ok" type="submit" aria-label="Add friend">
-              <svg class="i" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
-            </button>
-          </form>
+        <!-- Friends Strip -->
+        <div class="friends" id="friends">
+          <div class="fchip add" id="addChip">
+            <button class="add-btn" id="addOpen" type="button"><span class="plus">+</span>Add friend</button>
+            <form class="add-form" id="addForm" autocomplete="off">
+              <input id="addInput" maxlength="14" placeholder="Name" aria-label="Friend name">
+              <button class="ok" type="submit" aria-label="Add friend">
+                <svg class="i" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Inline Settle Bar -->
+        <div class="settle fold" id="settle">
+          <div class="fold-in">
+            <div>
+              <span class="s-txt" id="settleTxt"></span>
+              <button class="s-btn" id="settleBtn">Settle up</button>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Inline Settle Bar -->
-      <div class="settle fold" id="settle">
-        <div class="fold-in">
-          <div>
-            <span class="s-txt" id="settleTxt"></span>
-            <button class="s-btn" id="settleBtn">Settle up</button>
-          </div>
+      <!-- Light Expense Feed -->
+      <div class="feed-wrap">
+        <div class="feed-head" id="feedHead">
+          <h2>Expenses</h2>
+          <span class="count" id="feedCount">(0)</span>
+          <button class="clear" id="feedClear">
+            <span id="feedClearTxt"></span>
+            <svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
         </div>
+        <div id="feed"></div>
       </div>
-
-      <!-- Expense Feed -->
-      <div class="feed-head" id="feedHead">
-        <h2>Expenses</h2>
-        <span class="count" id="feedCount">0</span>
-        <button class="clear" id="feedClear">
-          <span id="feedClearTxt"></span>
-          <svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
-        </button>
-      </div>
-      <div id="feed"></div>
     </div>
 
     <!-- Sticky Adaptive Entry Bar -->
@@ -1008,12 +1095,17 @@ svg.i {
       </form>
     </div>
 
-    <!-- Manual Form Sheet -->
+    <!-- Manual Add / Edit Form Sheet -->
     <div class="sheet-wrap" id="sheetWrap" aria-hidden="true">
       <div class="backdrop" id="backdrop"></div>
-      <section class="sheet" role="dialog" aria-label="New expense">
+      <section class="sheet" role="dialog" aria-label="Expense form">
         <div class="grab"></div>
-        <h2>New expense</h2>
+        <div class="sheet-head">
+          <h2 id="sheetTitle">New expense</h2>
+          <button class="sheet-close" id="sheetClose" type="button" aria-label="Close">
+            <svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
         <div id="sheetBody"></div>
       </section>
     </div>
@@ -1049,14 +1141,14 @@ const ICONS = {
   tag: '<path d="M4 12V5h7l9 9-7 7z"/><circle cx="8" cy="9" r="1"/>'
 };
 
-function iconFor(title) {
+function iconMeta(title) {
   const t = title.toLowerCase();
-  if (/villa|hotel|room|stay|airbnb|rent|house/.test(t)) return 'home';
-  if (/dinner|lunch|breakfast|food|cafe|pizza|brunch|snack|grocer|seafood|chai|coffee/.test(t)) return 'food';
-  if (/drink|beer|bar\b|wine|cocktail|pub/.test(t)) return 'glass';
-  if (/cab|taxi|uber|ola|scooter|bike|fuel|petrol|flight|train|bus|auto|ride/.test(t)) return 'car';
-  if (/bill|electric|wifi|wi-fi|internet|recharge|power/.test(t)) return 'bolt';
-  return 'tag';
+  if (/drink|beer|bar\b|wine|cocktail|pub/.test(t)) return { icon: 'glass', bg: 'var(--ic-amber-bg)', ink: 'var(--ic-amber-ink)' };
+  if (/cab|taxi|uber|ola|flight|train|bus|auto|ride/.test(t)) return { icon: 'car', bg: 'var(--ic-lav-bg)', ink: 'var(--ic-lav-ink)' };
+  if (/dinner|lunch|breakfast|food|cafe|pizza|brunch|snack|grocer|seafood|chai|coffee/.test(t)) return { icon: 'food', bg: 'var(--ic-rose-bg)', ink: 'var(--ic-rose-ink)' };
+  if (/villa|hotel|room|stay|airbnb|rent|house|scooter|bike|fuel|petrol/.test(t)) return { icon: 'home', bg: 'var(--ic-sage-bg)', ink: 'var(--ic-sage-ink)' };
+  if (/bill|electric|wifi|wi-fi|internet|recharge|power/.test(t)) return { icon: 'bolt', bg: 'var(--ic-lav-bg)', ink: 'var(--ic-lav-ink)' };
+  return { icon: 'tag', bg: 'var(--ic-slate-bg)', ink: 'var(--ic-slate-ink)' };
 }
 const svg = (name) => `<svg class="i" viewBox="0 0 24 24">${ICONS[name]}</svg>`;
 
@@ -1123,9 +1215,15 @@ const you = () => L().members.find((m) => m.you);
 const mem = (id) => L().members.find((m) => m.id === id);
 const nameOf = (id) => (mem(id) ? mem(id).name : '?');
 
-function avatar(m, size = 32) {
-  const bg = m.you ? '#161918' : '#EBF2F0';
-  const ink = m.you ? '#FFFFFF' : '#161918';
+function avatar(m, size = 32, dark = false) {
+  let bg, ink;
+  if (dark) {
+    bg = m.you ? '#181A19' : '#3C403E';
+    ink = '#FFFFFF';
+  } else {
+    bg = m.you ? '#1F2120' : '#EBF0EE';
+    ink = m.you ? '#FFFFFF' : '#161918';
+  }
   return `<span class="av" style="width:${size}px;height:${size}px;border-radius:50%;display:grid;place-items:center;flex:none;font-weight:700;font-size:${Math.round(size * 0.4)}px;background:${bg};color:${ink}">${esc(m.name.charAt(0).toUpperCase())}</span>`;
 }
 
@@ -1155,8 +1253,8 @@ function renderHeader() {
   const l = L();
   $('#ledgerName').textContent = l.name;
   const shown = l.members.slice(0, 4);
-  $('#headAv').innerHTML = shown.map((m) => avatar(m, 30)).join('')
-    + (l.members.length > 4 ? `<span class="av" style="width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;background:#E6EEEC;color:#636E6A">+${l.members.length - 4}</span>` : '');
+  $('#headAv').innerHTML = shown.map((m) => avatar(m, 30, true)).join('')
+    + (l.members.length > 4 ? `<span class="av" style="width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;background:#3C403E;color:#D2D8D5">+${l.members.length - 4}</span>` : '');
   renderMenu();
 }
 function renderMenu() {
@@ -1183,7 +1281,7 @@ function renderFriends(popId) {
   l.members.forEach((m) => {
     let c = $(`.fchip[data-id="${m.id}"]`, box);
     if (!c) {
-      c = h('button', 'fchip', `${avatar(m, 32)}<span class="fi"><b>${esc(m.name)}</b><span class="stand roll"></span></span>`);
+      c = h('button', 'fchip', `${avatar(m, 32, true)}<span class="fi"><b>${esc(m.name)}</b><span class="stand roll"></span></span>`);
       c.dataset.id = m.id; box.insertBefore(c, $('#addChip'));
       if (popId === m.id) c.classList.add('pop');
     }
@@ -1216,6 +1314,7 @@ function cardEl(e, i, opts) {
   const ids = Object.keys(e.shares), n = ids.length, payer = mem(e.payer) || { name: '?' };
   const vals = ids.map((k) => e.shares[k]), equal = Math.max(...vals) - Math.min(...vals) < 0.02;
   const splitNote = n === 1 ? '1 person' : equal ? `${n} ways · ${inr2(e.amount / n)}/ea` : `Custom · ${n} people`;
+  const meta = iconMeta(e.title);
 
   const slot = h('div', 'slot'); slot.dataset.id = e.id;
   if (S.fresh.has(e.id)) slot.classList.add('fresh');
@@ -1228,14 +1327,17 @@ function cardEl(e, i, opts) {
 
   slot.innerHTML = `<div class="in"><article class="card ${S.expanded.has(e.id) ? 'open' : ''}">
     <button class="c-head" aria-expanded="${S.expanded.has(e.id)}">
-      <span class="ico">${svg(iconFor(e.title))}</span>
+      <span class="ico" style="background:${meta.bg};color:${meta.ink}">${svg(meta.icon)}</span>
       <span class="c-main"><b>${esc(e.title)}</b><small>${payer.you ? 'You' : esc(payer.name)} paid · ${splitNote} · ${when(e.ts)}</small></span>
       <span class="c-amt">${inr2(e.amount)}</span>
       <svg class="i c-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
     </button>
     <div class="c-body"><div class="c-inner">
       <div class="c-rows">${rows}</div>
-      <div class="c-actions"><button class="del"><svg class="i" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg>Delete</button></div>
+      <div class="c-actions">
+        <button class="act-btn edit" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Edit</button>
+        <button class="act-btn del" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg>Delete</button>
+      </div>
     </div></div>
   </article></div>`;
   return slot;
@@ -1270,16 +1372,36 @@ $('#toastUndo').addEventListener('click', () => { clearTimeout(toastTimer); $('#
 
 /* ---------- Interactions ---------- */
 $('#feed').addEventListener('click', (ev) => {
-  const del = ev.target.closest('.del'), headBtn = ev.target.closest('.c-head'), slot = ev.target.closest('.slot');
+  const del = ev.target.closest('.del');
+  const edit = ev.target.closest('.edit');
+  const headBtn = ev.target.closest('.c-head');
+  const slot = ev.target.closest('.slot');
   if (!slot) return;
   const id = slot.dataset.id;
   if (del) return deleteExpense(id, slot);
+  if (edit) return editExpense(id);
   if (headBtn) {
     const card = slot.querySelector('.card'), open = !card.classList.contains('open');
     card.classList.toggle('open', open); headBtn.setAttribute('aria-expanded', open);
     open ? S.expanded.add(id) : S.expanded.delete(id);
   }
 });
+function editExpense(id) {
+  const e = L().expenses.find((x) => x.id === id);
+  if (!e) return;
+  const ids = Object.keys(e.shares);
+  const vals = ids.map((k) => e.shares[k]);
+  const isEqual = ids.length <= 1 || (Math.max(...vals) - Math.min(...vals) < 0.02);
+  openSheet({
+    editId: e.id,
+    title: e.title,
+    amount: e.amount,
+    payer: e.payer,
+    ids,
+    mode: isEqual ? 'equal' : 'custom',
+    custom: isEqual ? {} : { ...e.shares }
+  });
+}
 function deleteExpense(id, slot) {
   const l = L(), idx = l.expenses.findIndex((e) => e.id === id); if (idx < 0) return;
   const e = l.expenses[idx]; slot.classList.add('leaving');
@@ -1306,7 +1428,7 @@ $('#settleBtn').addEventListener('click', () => {
 
 /* Add friend */
 const addChip = $('#addChip'), addInput = $('#addInput');
-$('#addOpen').addEventListener('click', () => { addChip.classList.add('editing'); setTimeout(() => addInput.focus(), 120); $('#friends').scrollTo({ left: 9999, behavior: 'smooth' }); });
+$('#addOpen').addEventListener('click', () => { addChip.classList.add('editing'); setTimeout(() => addInput.focus({ preventScroll: true }), 120); $('#friends').scrollTo({ left: 9999, behavior: 'smooth' }); });
 addInput.addEventListener('keydown', (e) => { if (e.key === 'Escape') { addInput.value = ''; addChip.classList.remove('editing'); } });
 addInput.addEventListener('blur', () => { setTimeout(() => { if (!addInput.value.trim()) addChip.classList.remove('editing'); }, 150); });
 $('#addForm').addEventListener('submit', (e) => {
@@ -1328,7 +1450,7 @@ $('#menu').addEventListener('click', (e) => {
   const item = e.target.closest('.m-item'); if (!item) return;
   if (item.id === 'newLedger') {
     const row = h('form', 'm-new', '<input placeholder="Ledger name" maxlength="20" aria-label="Ledger name"><button type="submit" aria-label="Create"><svg class="i" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>');
-    item.replaceWith(row); const inp = $('input', row); inp.focus();
+    item.replaceWith(row); const inp = $('input', row); inp.focus({ preventScroll: true });
     row.addEventListener('submit', (ev) => {
       ev.preventDefault(); const name = inp.value.trim(); if (!name) return;
       const l = { id: uid('l'), name, members: [{ id: uid('m'), name: 'You', you: true }], expenses: [], settlements: [] };
@@ -1501,7 +1623,7 @@ $('#tokens').addEventListener('click', (e) => {
   const k = tk.dataset.k;
   if (k === 'payer') D.picking = D.picking === 'payer' ? null : 'payer';
   else if (k === 'split') { if (!D.splitIds) D.splitIds = L().members.map((m) => m.id); D.picking = D.picking === 'exclude' ? null : 'exclude'; }
-  else { replay(tk, 'bump', 340); q.focus(); }
+  else { replay(tk, 'bump', 340); q.focus({ preventScroll: true }); }
   renderDraft();
 });
 function addExpense(e) {
@@ -1518,20 +1640,29 @@ function commit() {
 }
 bar.addEventListener('submit', (e) => { e.preventDefault(); clearTimeout(debounce); bar.classList.remove('thinking'); if (q.value.trim()) reparse(); commit(); });
 
-/* ---------- Manual Form Sheet ---------- */
-const SH = { title: '', amount: '', payer: null, ids: new Set(), mode: 'equal', custom: {} };
+/* ---------- Manual Add / Edit Form Sheet ---------- */
+const SH = { editId: null, title: '', amount: '', payer: null, ids: new Set(), mode: 'equal', custom: {} };
 function openSheet(pre = {}) {
   const l = L();
-  Object.assign(SH, { title: pre.title || '', amount: pre.amount ? String(pre.amount) : '', payer: pre.payer || you().id, ids: new Set(pre.ids || l.members.map((m) => m.id)), mode: pre.mode || 'equal', custom: {} });
+  Object.assign(SH, {
+    editId: pre.editId || null,
+    title: pre.title || '',
+    amount: pre.amount ? String(pre.amount) : '',
+    payer: pre.payer || you().id,
+    ids: new Set(pre.ids || l.members.map((m) => m.id)),
+    mode: pre.mode || 'equal',
+    custom: pre.custom ? { ...pre.custom } : {}
+  });
+  $('#sheetTitle').textContent = SH.editId ? 'Edit expense' : 'New expense';
   $('#sheetBody').innerHTML = `
     <label class="f"><span class="l">What for</span><input class="t" id="shTitle" placeholder="Dinner" maxlength="30" value="${esc(SH.title)}"></label>
     <label class="f"><span class="l">Amount</span><div class="amt-in"><b>₹</b><input id="shAmt" inputmode="decimal" placeholder="0" value="${esc(SH.amount)}"></div></label>
     <div class="f"><span class="l">Paid by</span><div class="av-row" id="shPayer"></div></div>
     <div class="f"><span class="l">Split</span><div class="seg" id="shMode" data-m="${SH.mode}"><i></i><button type="button" data-m="equal">Equally</button><button type="button" data-m="custom">Custom</button></div><div class="chk" id="shMembers"></div></div>
-    <div class="sh-sum" id="shSum"></div><button type="button" class="cta" id="shAdd">Add expense</button>`;
+    <div class="sh-sum" id="shSum"></div><button type="button" class="cta" id="shAdd">${SH.editId ? 'Save changes' : 'Add expense'}</button>`;
   renderSheet();
   $('#sheetWrap').classList.add('open'); $('#sheetWrap').setAttribute('aria-hidden', 'false');
-  if (!pre.title) setTimeout(() => $('#shTitle').focus({ preventScroll: true }), 300);
+  if (!pre.title && !SH.editId) setTimeout(() => $('#shTitle').focus({ preventScroll: true }), 300);
 }
 function closeSheet() { $('#sheetWrap').classList.remove('open'); $('#sheetWrap').setAttribute('aria-hidden', 'true'); }
 function renderSheet() {
@@ -1573,11 +1704,33 @@ function submitSheet() {
     shares = {}; let sum = 0; for (const id in SH.custom) if (SH.custom[id] > 0) { shares[id] = r2(SH.custom[id]); sum += shares[id]; }
     if (Math.abs(sum - amt) > 0.01) { replay(cta, 'shake', 350); return updateSum(`Amounts add up to ${inr2(sum)} — should be ${inr2(amt)}.`); }
   }
-  const title = ($('#shTitle').value.trim() || 'Expense'); closeSheet(); q.value = ''; D = freshDraft(); renderDraft();
-  addExpense({ id: uid('e'), title: title.charAt(0).toUpperCase() + title.slice(1), amount: r2(amt), payer: SH.payer, shares, ts: Date.now() });
+  const titleRaw = ($('#shTitle').value.trim() || 'Expense');
+  const title = titleRaw.charAt(0).toUpperCase() + titleRaw.slice(1);
+  const editId = SH.editId;
+  closeSheet();
+
+  if (editId) {
+    const l = L(), idx = l.expenses.findIndex((x) => x.id === editId);
+    if (idx >= 0) {
+      const prev = { ...l.expenses[idx], shares: { ...l.expenses[idx].shares } };
+      l.expenses[idx] = { ...prev, title, amount: r2(amt), payer: SH.payer, shares };
+      S.fresh.add(editId);
+      renderBalance(); renderFriends(); renderSettle(); renderFeed();
+      showToast(`Updated “${title}” · ${inr(amt)}`, () => {
+        l.expenses[idx] = prev;
+        S.fresh.add(editId);
+        renderBalance(); renderFriends(); renderSettle(); renderFeed();
+      });
+    }
+    return;
+  }
+
+  q.value = ''; D = freshDraft(); renderDraft();
+  addExpense({ id: uid('e'), title, amount: r2(amt), payer: SH.payer, shares, ts: Date.now() });
 }
 $('#formBtn').addEventListener('click', () => { const p = D.p && D.p.valid ? D.p : null; openSheet(p ? { title: p.title, amount: p.amount, payer: payerId(), ids: D.splitIds } : {}); });
 $('#backdrop').addEventListener('click', closeSheet);
+$('#sheetClose').addEventListener('click', closeSheet);
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
 
 /* ---------- Demo Panel ---------- */
